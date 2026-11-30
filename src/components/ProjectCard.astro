@@ -1,0 +1,52 @@
+---
+/**
+ * Project card (cover image + title), markup 1:1 with Webflow.
+ *  - variant "grid": /project page (orange title, .project-item wrapper)
+ *  - variant "home": "Naši projekti" on the home page (white title, plain wrapper)
+ */
+import type { CollectionEntry } from 'astro:content';
+import { optimizedSrcset } from '../utils/responsive';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  variant?: 'grid' | 'home';
+  /** Load immediately (first card above the fold = Largest Contentful Paint). */
+  eager?: boolean;
+}
+const { project, variant = 'grid', eager = false } = Astro.props;
+const d = project.data;
+const href = `/projekti/${project.id}`;
+const title = d.cardTitle ?? d.title;
+const alt = d.coverAlt ?? `${d.title} – Unlike Studios`;
+// Same responsive-image hints Webflow generated: fixed 479px column on /project, intrinsic width on home.
+const maxW = d.coverSrcset ? Math.max(...d.coverSrcset.split(',').map((s) => parseInt(s.trim().split(' ')[1], 10))) : 0;
+const sizes = d.coverSizes ?? (variant === 'grid' ? '(max-width: 479px) 100vw, 479px' : `(max-width: ${maxW}px) 100vw, ${maxW}px`);
+// Prefer the small WebP variants from scripts/optimize-images.mjs (card is at most ~440px wide).
+const opt = optimizedSrcset(d.cover);
+const imgSrc = opt?.src ?? d.cover;
+const imgSrcset = opt?.srcset ?? d.coverSrcset;
+const imgSizes = opt ? '(max-width: 479px) 100vw, (max-width: 991px) 50vw, 440px' : d.coverSrcset ? sizes : undefined;
+---
+
+<div class={variant === 'grid' ? 'project-item' : undefined}>
+  <div class="project-card">
+    <a aria-label={title} href={href} class="project-card-image-box w-inline-block">
+      <img
+        src={imgSrc}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+        sizes={imgSizes}
+        srcset={imgSrcset}
+        alt={alt}
+        class="project-card-image"
+      />
+    </a>
+    <div class="project-card-content-box">
+      <a aria-label={title} href={href} class="project-card-title-box w-inline-block">
+        <h6 aria-level={variant === 'grid' ? 2 : 3} class={variant === 'grid' ? 'small-title capitalize orange' : 'small-title capitalize'}>
+          {title}
+        </h6>
+      </a>
+    </div>
+  </div>
+</div>

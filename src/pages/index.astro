@@ -1,0 +1,465 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import TestimonialSlides from '../components/TestimonialSlides.astro';
+import ClientLogos from '../components/ClientLogos.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+// Home grid: projects with `featured: true`, ordered by `featuredOrder`
+const featured = (await getCollection('projects', (p) => p.data.featured)).sort(
+  (a, b) => (a.data.featuredOrder ?? 99) - (b.data.featuredOrder ?? 99),
+);
+
+const seo = {
+  title: 'Unlike Studios – Video produkcija, družbena omrežja in oglaševanje',
+  description:
+    'Kreativna agencija za video produkcijo, grafično oblikovanje in oglaševanje. Ustvarjamo vsebine, ki gradijo močne in prepoznavne blagovne znamke.',
+  ogTitle: 'Unlike Studios – Video produkcija, družbena omrežja in oglaševanje',
+  ogDescription:
+    'Kreativna agencija za video produkcijo, grafično oblikovanje in oglaševanje. Ustvarjamo vsebine, ki gradijo močne in prepoznavne blagovne znamke.',
+  ogImage: '/images/68f9d60061f58c56e7248ffb_Open%20graph%20slika.webp',
+  twitterTitle: 'Unlike Studios – Video produkcija, družbena omrežja in oglaševanje',
+  twitterDescription:
+    'Kreativna agencija za video produkcijo, grafično oblikovanje in oglaševanje. Ustvarjamo vsebine, ki gradijo močne in prepoznavne blagovne znamke.',
+  twitterImage: '/images/68f9d60061f58c56e7248ffb_Open%20graph%20slika.webp',
+  wfPage: '68c991d46bc0c4704d1d42ac',
+  bodyClass: 'body',
+};
+---
+
+<BaseLayout {...seo}>
+  {/* Hero mascot is the Largest Contentful Paint: start downloading it before the CSS is parsed. */}
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href="/images/68efa5492044d8d5bc6f237d_Unlike_Character_5-min.webp"
+    imagesrcset="/images/68efa5492044d8d5bc6f237d_Unlike_Character_5-min-p-500.webp 500w, /images/68efa5492044d8d5bc6f237d_Unlike_Character_5-min.webp 571w"
+    imagesizes="(max-width: 571px) 100vw, 571px"
+    fetchpriority="high"
+  />
+  <div class="page-wrapper">
+    <Navbar />
+    <main class="main-wrapper">
+      <section class="section inner-hero">
+        <div class="container">
+          <div class="hero-flex-wrapper">
+            <div data-w-id="747c67d2-1ed5-3e57-9bb7-f82cd65f972e" class="animation-content-wrap">
+              <div
+                style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 5deg);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 5deg);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 5deg);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 5deg);opacity:0"
+                class="animation-content"
+              >
+                <div class="inner-hero-wrapp">
+                  <div class="about-hero-header-box">
+                    <h1 class="primary-title">
+                      UNLIKE<span class="text-break"> </span>ANYONE<span> </span>ELSE
+                    </h1>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-image-flex-box">
+              <div data-w-id="ee198d7c-a5bf-b136-f310-a062ea70d691" class="hero-image-box">
+                <img
+                  src="/images/68efa5492044d8d5bc6f237d_Unlike_Character_5-min.webp"
+                  loading="eager"
+                  fetchpriority="high"
+                  width="571"
+                  height="700"
+                  sizes="(max-width: 571px) 100vw, 571px"
+                  srcset="/images/68efa5492044d8d5bc6f237d_Unlike_Character_5-min-p-500.webp 500w, /images/68efa5492044d8d5bc6f237d_Unlike_Character_5-min.webp 571w"
+                  alt="Maskota Unlike Studios: kamera z očmi, ki v roki drži oranžno črko U"
+                  class="hero-image"
+                />
+                <div data-w-id="1c8b22b9-16d5-6817-bcc9-5c2de8533427" style="display:flex" class="image-show-style">
+                  <div class="bg-column-mask">
+                    <div style="width:100%" class="bg-color-column"></div>
+                    <div style="width:100%" class="primary-color-column"></div>
+                  </div>
+                  <div class="bg-column-mask">
+                    <div style="width:100%" class="bg-color-column"></div>
+                    <div style="width:100%" class="primary-color-column"></div>
+                  </div>
+                  <div class="bg-column-mask">
+                    <div style="width:100%" class="bg-color-column"></div>
+                    <div style="width:100%" class="primary-color-column"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="about" class="section hero-about">
+        <div class="container flex">
+          <div class="about-inner-container">
+            <div class="about-content-box">
+              <div data-w-id="a8b9c8d4-96f7-4233-5c7f-93b668dd3b30" style="opacity:0" class="section-title-box">
+                <div data-w-id="a8b9c8d4-96f7-4233-5c7f-93b668dd3b31" style="opacity:0" class="section-title">
+                  <div class="dot blue"></div>
+                  <div class="section-title-text">O nas</div>
+                </div>
+              </div>
+              <div data-w-id="a8b9c8d4-96f7-4233-5c7f-93b668dd3b35" style="opacity:0" class="about-text-wrapper">
+                <div class="about-text-wrapp">
+                  <h4 aria-level="2" class="taitle">
+                    Nismo za vsakega.<span class="text-break"> </span>Smo za tiste, ki si<span class="text-break"> </span>želijo nekaj{' '}
+                    <span class="highlighted-text">unlike</span>.
+                  </h4>
+                </div>
+                <div class="about-button-wrapper">
+                  <a
+                    href="/about"
+                    data-w-id="d63950f2-7b2c-7fb5-cbbf-b0aae741c1fd"
+                    style="opacity:0"
+                    class="primary-button primary-color pacing w-inline-block"
+                  >
+                    <div class="primary-button-content">
+                      <div class="primary-button-text-wrap">
+                        <div class="primary-button-text white">PREBERI SI VEČ O NAS</div>
+                        <div class="primary-button-hover-text white">PREBERI SI VEČ O NAS</div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="about-counter">
+            <div class="about-counter-left-box">
+              <div data-w-id="5a61b50b-86d4-ce1a-ec41-0d312d18fe7d" style="opacity:0" class="about-counter-image-box">
+                <img
+                  src="/images/68f75b792c767eae5d25237d_Unlike_Character_6.webp"
+                  loading="lazy"
+                  alt="Maskota Unlike Studios s kalkulatorjem"
+                  class="about-counter-image"
+                />
+                <div data-w-id="1e397c74-2fa0-da69-0bf7-9d7b863855e4" style="display:flex" class="image-show-style">
+                  <div class="bg-column-mask">
+                    <div style="width:100%" class="bg-color-column"></div>
+                    <div style="width:100%" class="primary-color-column"></div>
+                  </div>
+                  <div class="bg-column-mask">
+                    <div style="width:100%" class="bg-color-column"></div>
+                    <div style="width:100%" class="primary-color-column"></div>
+                  </div>
+                  <div class="bg-column-mask">
+                    <div style="width:100%" class="bg-color-column"></div>
+                    <div style="width:100%" class="primary-color-column"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="about-counter-right-box">
+              <div data-w-id="5a2fc533-e412-b608-b207-93a00381859e" style="opacity:0" class="counter-single-box">
+                <span class="sr-only">50+</span>
+                <div data-w-id="5a2fc533-e412-b608-b207-93a00381859f" class="counter-number-wrap" aria-hidden="true">
+                  <div class="counter-digit-wrap">
+                    <div
+                      style="-webkit-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)"
+                      class="counter-digit-item first"
+                    >
+                      <h1 class="counter-number is-1">5</h1>
+                      <h5 class="counter-number">7</h5>
+                      <h5 class="counter-number">6</h5>
+                      <h5 class="counter-number">4</h5>
+                      <h5 class="counter-number">3</h5>
+                      <h5 class="counter-number">2</h5>
+                      <h5 class="counter-number">1</h5>
+                      <h5 class="counter-number">0</h5>
+                    </div>
+                    <div
+                      style="-webkit-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)"
+                      class="counter-digit-item second"
+                    >
+                      <h5 class="counter-number">0</h5>
+                      <h5 class="counter-number">4</h5>
+                      <h5 class="counter-number">3</h5>
+                      <h5 class="counter-number">2</h5>
+                      <h5 class="counter-number">1</h5>
+                      <h5 class="counter-number">0</h5>
+                      <h5 class="counter-number">9</h5>
+                      <h5 class="counter-number">8</h5>
+                    </div>
+                  </div>
+                  <div class="counter-plus-box">
+                    <h2 class="counter-plus">+</h2>
+                  </div>
+                </div>
+                <div class="primary-text">Projektov</div>
+              </div>
+              <div data-w-id="e2371eb0-c413-938d-8ae3-ba814f4e0085" style="opacity:0" class="counter-single-box">
+                <span class="sr-only">1000+</span>
+                <div data-w-id="e2371eb0-c413-938d-8ae3-ba814f4e0086" class="counter-number-wrap" aria-hidden="true">
+                  <div class="counter-digit-wrap">
+                    <div
+                      style="-webkit-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)"
+                      class="counter-digit-item first"
+                    >
+                      <h1 class="counter-number is-1">1</h1>
+                      <h5 class="counter-number">7</h5>
+                      <h5 class="counter-number">6</h5>
+                      <h5 class="counter-number">4</h5>
+                      <h5 class="counter-number">3</h5>
+                      <h5 class="counter-number">2</h5>
+                      <h5 class="counter-number">1</h5>
+                      <h5 class="counter-number">0</h5>
+                    </div>
+                    <div
+                      style="-webkit-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)"
+                      class="counter-digit-item second"
+                    >
+                      <h5 class="counter-number">0</h5>
+                      <h5 class="counter-number">4</h5>
+                      <h5 class="counter-number">3</h5>
+                      <h5 class="counter-number">2</h5>
+                      <h5 class="counter-number">1</h5>
+                      <h5 class="counter-number">0</h5>
+                      <h5 class="counter-number">9</h5>
+                      <h5 class="counter-number">8</h5>
+                    </div>
+                    <div
+                      style="-webkit-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)"
+                      class="counter-digit-item second"
+                    >
+                      <h5 class="counter-number">0</h5>
+                      <h5 class="counter-number">4</h5>
+                      <h5 class="counter-number">3</h5>
+                      <h5 class="counter-number">2</h5>
+                      <h5 class="counter-number">1</h5>
+                      <h5 class="counter-number">0</h5>
+                      <h5 class="counter-number">9</h5>
+                      <h5 class="counter-number">8</h5>
+                    </div>
+                    <div
+                      style="-webkit-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)"
+                      class="counter-digit-item second"
+                    >
+                      <h5 class="counter-number">0</h5>
+                      <h5 class="counter-number">4</h5>
+                      <h5 class="counter-number">3</h5>
+                      <h5 class="counter-number">2</h5>
+                      <h5 class="counter-number">1</h5>
+                      <h5 class="counter-number">0</h5>
+                      <h5 class="counter-number">9</h5>
+                      <h5 class="counter-number">8</h5>
+                    </div>
+                  </div>
+                  <div class="counter-plus-box">
+                    <h2 class="counter-plus">+</h2>
+                  </div>
+                </div>
+                <div class="primary-text">videov</div>
+              </div>
+              <div
+                id="w-node-cfdfcb3b-0fb4-11dc-3bcd-12beb5704fc5-4d1d42ac"
+                data-w-id="cfdfcb3b-0fb4-11dc-3bcd-12beb5704fc5"
+                style="opacity:0"
+                class="counter-single-box"
+              >
+                <span class="sr-only">5M+</span>
+                <div data-w-id="cfdfcb3b-0fb4-11dc-3bcd-12beb5704fc6" class="counter-number-wrap" aria-hidden="true">
+                  <div class="counter-digit-wrap">
+                    <div
+                      style="-webkit-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)"
+                      class="counter-digit-item first"
+                    >
+                      <h5 class="counter-number">5</h5>
+                      <h5 class="counter-number">7</h5>
+                      <h5 class="counter-number">6</h5>
+                      <h5 class="counter-number">4</h5>
+                      <h5 class="counter-number">3</h5>
+                      <h5 class="counter-number">2</h5>
+                      <h5 class="counter-number">1</h5>
+                      <h5 class="counter-number">0</h5>
+                    </div>
+                    <div
+                      style="-webkit-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)"
+                      class="counter-digit-item second"
+                    >
+                      <h5 class="counter-number">M</h5>
+                      <h5 class="counter-number">4</h5>
+                      <h5 class="counter-number">3</h5>
+                      <h5 class="counter-number">2</h5>
+                      <h5 class="counter-number">1</h5>
+                      <h5 class="counter-number">0</h5>
+                      <h5 class="counter-number">9</h5>
+                      <h5 class="counter-number">8</h5>
+                    </div>
+                  </div>
+                  <div class="counter-plus-box">
+                    <h2 class="counter-plus">+</h2>
+                  </div>
+                </div>
+                <div class="primary-text">ogledov</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section smaller">
+        <ClientLogos />
+      </section>
+      <section class="section bg-black">
+        <div class="container">
+          <div class="inner-title-wrap">
+            <div class="hero-inner-title-wrap">
+              <div data-w-id="c6d98ec2-89d2-360f-da79-c0252b992cc0" style="opacity:0" class="section-title">
+                <div class="dot blue"></div>
+                <div class="section-title-text text-white">Naši projekti</div>
+              </div>
+              <div class="hero-inner-title-right-box">
+                <div data-w-id="c6d98ec2-89d2-360f-da79-c0252b992cc5" style="opacity:0" class="hero-works-title-box">
+                  <h2 class="secondary-title works">
+                    nAŠI PROJEKTI
+                    <br />
+                    GOVORIJO SAMI ZASE.
+                  </h2>
+                </div>
+                <a
+                  href="/project"
+                  data-w-id="c6d98ec2-89d2-360f-da79-c0252b992cc8"
+                  style="opacity:0"
+                  class="primary-button primary-color pacing w-inline-block"
+                >
+                  <div class="primary-button-content">
+                    <div class="primary-button-text-wrap">
+                      <div class="primary-button-text white">Poglej vse</div>
+                      <div class="primary-button-hover-text white">Poglej vse</div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div class="project-grid">
+              {featured.map((p) => (
+                <ProjectCard project={p} variant="home" />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="inner-title-wrap">
+            <div class="hero-inner-title-wrap">
+              <div data-w-id="da9daf57-25dc-8e41-9b88-3b5d3b8a4cd4" style="opacity:0" class="section-title">
+                <div class="dot blue"></div>
+                <div class="section-title-text text-black">nAŠE STORITVE</div>
+              </div>
+              <div class="hero-inner-title-right-box">
+                <div data-w-id="97da1700-2941-cca3-6346-36e591e98692" style="opacity:0" class="hero-works-title-box">
+                  <h2 class="secondary-title services">
+                    <strong>STORITVE,</strong>
+                    <span class="text-break">
+                      <strong> </strong>
+                    </span>
+                    <strong>KI JIH NUDIMO</strong>
+                  </h2>
+                </div>
+              </div>
+            </div>
+            <ServiceCards />
+          </div>
+        </div>
+      </section>
+      <section class="section slide">
+        <div class="container">
+          <div class="team-inner-wrap">
+            <div class="section-inner-header">
+              <div class="section-title-box">
+                <div data-w-id="b8743372-a3f8-94bc-3b00-d411952ac289" class="section-title">
+                  <div class="dot blue"></div>
+                  <div class="section-title-text">REVIEWs</div>
+                </div>
+              </div>
+              <div class="header-wrapper">
+                <div data-w-id="b8743372-a3f8-94bc-3b00-d411952ac28e" class="header-wrapp reviews">
+                  <h2 class="secondary-title what-they-say">
+                    Kaj pravijo<span class="text-break"> </span>naše stranke
+                  </h2>
+                </div>
+              </div>
+            </div>
+            <div
+              data-delay="4000"
+              data-animation="slide"
+              class="slider w-slider"
+              data-autoplay="false"
+              data-easing="ease"
+              data-hide-arrows="false"
+              data-disable-swipe="false"
+              data-w-id="b8743372-a3f8-94bc-3b00-d411952ac294"
+              data-autoplay-limit="0"
+              data-nav-spacing="3"
+              data-duration="500"
+              data-infinite="true"
+            >
+              <div class="review-slider-mask w-slider-mask">
+                <TestimonialSlides />
+              </div>
+              <div class="left-arrow-box w-slider-arrow-left">
+                <div class="left-arrow-inner-box">
+                  <img loading="lazy" src="/images/68c991d46bc0c4704d1d42e9_Arrow%20Image%20White.svg" alt="" class="left-arrow-image" />
+                  <img
+                    loading="lazy"
+                    src="/images/68c991d46bc0c4704d1d42e9_Arrow%20Image%20White.svg"
+                    alt=""
+                    class="left-arrow-image-hover"
+                  />
+                </div>
+              </div>
+              <div class="right-arrow-box w-slider-arrow-right">
+                <div class="right-left-arrow-box">
+                  <img loading="lazy" src="/images/68c991d46bc0c4704d1d42e7_Arrow%20Image%20Hover.svg" alt="" class="right-arrow-image" />
+                  <img
+                    loading="lazy"
+                    src="/images/68c991d46bc0c4704d1d42e7_Arrow%20Image%20Hover.svg"
+                    alt=""
+                    class="right-arrow-image-hover"
+                  />
+                </div>
+              </div>
+              <div class="slide-nav w-slider-nav w-round w-num"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section cta">
+        <div class="container">
+          <div data-w-id="a6f334c8-8a11-901a-dcce-5dc4d58ca1f4" class="cta-wrap">
+            <div class="cta-title-wrap">
+              <h1 aria-level="2" data-w-id="a6f334c8-8a11-901a-dcce-5dc4d58ca1f6" class="primary-white-title cta">
+                Let’s<span class="text-break"> </span>create something unlike
+              </h1>
+              <div data-w-id="a6f334c8-8a11-901a-dcce-5dc4d58ca1fb" class="cta-image-box-one">
+                <img
+                  src="/images/68efa58b23100206e9592142_skating.webp"
+                  loading="lazy"
+                  sizes="100vw"
+                  srcset="/images/68efa58b23100206e9592142_skating-p-500.webp 500w, /images/68efa58b23100206e9592142_skating.webp 602w"
+                  alt="Maskota Unlike Studios na rolki s kavo v roki"
+                  class="cta-image-one"
+                />
+              </div>
+              <div data-w-id="a6f334c8-8a11-901a-dcce-5dc4d58ca1fd" class="cta-image-box-two">
+                <img
+                  src="/images/68efa58b0867e20e3afebce2_laptop.webp"
+                  loading="lazy"
+                  sizes="100vw"
+                  srcset="/images/68efa58b0867e20e3afebce2_laptop-p-500.webp 500w, /images/68efa58b0867e20e3afebce2_laptop.webp 726w"
+                  alt="Maskota Unlike Studios dela na prenosniku"
+                  class="cta-image-two"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>

@@ -1,0 +1,41 @@
+/*
+ * Hover motion for buttons added AFTER the Webflow migration (no data-w-id).
+ * Mirrors Webflow's "Primary Button Hover In/Out": label slides up and is replaced by its copy,
+ * arrow icon exits top-right while its copy enters from bottom-left. 500 ms outQuart.
+ * Buttons that still carry a data-w-id are animated by webflow.js and are left alone.
+ */
+.primary-button:not([data-w-id]) .primary-button-text,
+.primary-button:not([data-w-id]) .primary-button-hover-text,
+.primary-button:not([data-w-id]) .primary-button-icon,
+.primary-button:not([data-w-id]) .primary-button-hover-icon,
+.nav-button:not([data-w-id]) .primary-button-text,
+.nav-button:not([data-w-id]) .primary-button-hover-text {
+  transition: transform 500ms cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.primary-button:not([data-w-id]) .primary-button-hover-text,
+.nav-button:not([data-w-id]) .primary-button-hover-text {
+  transform: translate3d(0, 100px, 0);
+}
+.primary-button:not([data-w-id]) .primary-button-hover-icon {
+  transform: translate3d(-100%, 100%, 0);
+}
+.primary-button:not([data-w-id]):hover .primary-button-text,
+.nav-button:not([data-w-id]):hover .primary-button-text {
+  transform: translate3d(0, -100px, 0);
+}
+.primary-button:not([data-w-id]):hover .primary-button-hover-text,
+.nav-button:not([data-w-id]):hover .primary-button-hover-text {
+  transform: translate3d(0, 0, 0);
+}
+.primary-button:not([data-w-id]):hover .primary-button-icon {
+  transform: translate3d(100%, -100%, 0);
+}
+.primary-button:not([data-w-id]):hover .primary-button-hover-icon {
+  transform: translate3d(0, 0, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .primary-button:not([data-w-id]) *,
+  .nav-button:not([data-w-id]) * {
+    transition: none !important;
+  }
+}

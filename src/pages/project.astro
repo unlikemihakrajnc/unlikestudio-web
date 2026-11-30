@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+// All projects, ordered by `order` in each src/content/projects/*.md
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+const seo = {
+  title: 'Projekti – Unlike Studios',
+  description: 'Oglej si projekte in podjetja, ki nam zaupajo svojo zgodbo.',
+  ogTitle: 'Projekti – Unlike Studios',
+  ogDescription: 'Oglej si projekte in podjetja, ki nam zaupajo svojo zgodbo.',
+  ogImage: '/images/68f9d60061f58c56e7248ffb_Open%20graph%20slika.webp',
+  twitterTitle: 'Projekti – Unlike Studios',
+  twitterDescription: 'Oglej si projekte in podjetja, ki nam zaupajo svojo zgodbo.',
+  twitterImage: '/images/68f9d60061f58c56e7248ffb_Open%20graph%20slika.webp',
+  wfPage: '68c991d46bc0c4704d1d42ae',
+  bodyClass: 'body',
+};
+---
+
+<BaseLayout {...seo}>
+  <div class="page-wrapper">
+    <Navbar />
+    <main class="main-wrapper">
+      <section class="section inner-hero">
+        <div class="container">
+          <div class="inner-hero-flex-wrapper">
+            <div data-w-id="4513682d-517b-8e5c-188b-05f08506a00f" class="animation-content-wrap">
+              <div
+                style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 5deg);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 5deg);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 5deg);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 5deg);opacity:0"
+                class="animation-content"
+              >
+                <div class="inner-hero-wrapp">
+                  <div class="inner-hero-header-box">
+                    <h1 class="primary-title white projects-title">
+                      Natančnost v<span class="text-break"> </span>vsakem projektu
+                    </h1>
+                  </div>
+                  <div class="inner-hero-button">
+                    <a href="/contact" data-w-id="4513682d-517b-8e5c-188b-05f08506a018" class="primary-button primary-color w-inline-block">
+                      <div class="primary-button-content">
+                        <div class="primary-button-text-wrap">
+                          <div
+                            style="-webkit-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)"
+                            class="primary-button-text"
+                          >
+                            Začnimo delat
+                          </div>
+                          <div
+                            style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)"
+                            class="primary-button-hover-text"
+                          >
+                            Začnimo delat
+                          </div>
+                        </div>
+                        <div class="primary-button-icon-box">
+                          <div class="primary-button-icon-wrap">
+                            <img
+                              style="-webkit-transform:translate3d(0%, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0%, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0%, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0%, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)"
+                              loading="lazy"
+                              alt=""
+                              src="/images/68f7575dcb1bae28a8bd2510_68c991d46bc0c4704d1d42d1_Button%20Icon%20Image.svg"
+                              class="primary-button-icon"
+                            />
+                            <img
+                              style="-webkit-transform:translate3d(-100%, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-100%, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-100%, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-100%, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)"
+                              loading="lazy"
+                              alt=""
+                              src="/images/68f7575dcb1bae28a8bd2510_68c991d46bc0c4704d1d42d1_Button%20Icon%20Image.svg"
+                              class="primary-button-hover-icon"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="projects" class="section project">
+        <div class="container">
+          <div class="project-grid">
+            {projects.map((p, i) => (
+              <ProjectCard project={p} variant="grid" eager={i === 0} />
+            ))}
+          </div>
+        </div>
+      </section>
+      <section class="section happen">
+        <div class="container">
+          <div class="happen-flex">
+            <div class="happen-left-box">
+              <div data-w-id="c2057e56-4363-dfbf-52de-f821d9c4f985" class="happen-title-box">
+                <h3 class="medium-title spacer">SMO SAMO ENO SPOROČILO STRAN</h3>
+              </div>
+              <div data-w-id="c2057e56-4363-dfbf-52de-f821d9c4f988" class="inner-hero-button">
+                <a href="/contact" data-w-id="c2057e56-4363-dfbf-52de-f821d9c4f989" class="primary-button primary-color w-inline-block">
+                  <div class="primary-button-content">
+                    <div class="primary-button-text-wrap">
+                      <div class="primary-button-text white">Začnimo delat</div>
+                      <div class="primary-button-hover-text white">Začnimo delat</div>
+                    </div>
+                    <div class="primary-button-icon-box">
+                      <div class="primary-button-icon-wrap">
+                        <img
+                          loading="lazy"
+                          src="/images/68c991d46bc0c4704d1d42d7_white-arrow-circle-right.svg"
+                          alt=""
+                          class="primary-button-icon"
+                        />
+                        <img
+                          loading="lazy"
+                          src="/images/68c991d46bc0c4704d1d42d7_white-arrow-circle-right.svg"
+                          alt=""
+                          class="primary-button-hover-icon"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div class="happen-right-box">
+              <img
+                src="/images/68efa6151952511eaa719795_computer%20work%20(1).webp"
+                loading="lazy"
+                sizes="(max-width: 479px) 100vw, 479px"
+                srcset="/images/68efa6151952511eaa719795_computer%20work%20(1)-p-500.webp 500w, /images/68efa6151952511eaa719795_computer%20work%20(1).webp 843w"
+                alt="Maskota Unlike Studios tipka na pisalni stroj"
+                class="happen-image"
+              />
+              <div data-w-id="c2057e56-4363-dfbf-52de-f821d9c4f996" class="image-show-style">
+                <div class="bg-column-mask">
+                  <div class="bg-color-column"></div>
+                  <div class="primary-color-column"></div>
+                </div>
+                <div class="bg-column-mask">
+                  <div class="bg-color-column"></div>
+                  <div class="primary-color-column"></div>
+                </div>
+                <div class="bg-column-mask">
+                  <div class="bg-color-column"></div>
+                  <div class="primary-color-column"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>

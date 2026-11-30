@@ -1,0 +1,41 @@
+---
+/**
+ * Slides of the "Kaj pravijo naše stranke" slider. Goes inside the page's .w-slider-mask
+ * (each page keeps its own slider wrapper because Webflow interaction ids are per page).
+ * Data: src/data/testimonials.ts
+ */
+import { testimonials } from '../data/testimonials';
+---
+
+{testimonials.map((t) => (
+  <div class="single-slider-box w-slide">
+    <div class="inner-slider-wrapper">
+      <div class="slider-left-box hide">
+        <div class="slider-image-box">
+          <img
+            src={t.image.src}
+            loading="lazy"
+            sizes={t.image.sizes}
+            srcset={t.image.srcset}
+            alt={t.image.alt ?? ''}
+            class="slider-image"
+          />
+        </div>
+      </div>
+      <div class="slider-right-box">
+        <div class="slide-description-box">
+          {t.headline && (
+            <h6 aria-level="3" class="small-title slide bold">
+              {t.headline}
+            </h6>
+          )}
+          <div class="small-title slide" set:html={t.body} />
+        </div>
+        <div class="slider-outhor">
+          <div class="primary-text testimonial-author">{t.author}</div>
+          <div class="description-regular gray-color">{t.role}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+))}

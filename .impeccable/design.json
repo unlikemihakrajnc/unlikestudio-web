@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T12:00:00Z",
+  "title": "Design System: Unlike Studios",
+  "extensions": {
+    "colorMeta": {
+      "signal-orange": {
+        "role": "primary",
+        "displayName": "Signal Orange",
+        "canonical": "oklch(65% 0.19 39)",
+        "tonalRamp": ["oklch(25% 0.07 39)", "oklch(35% 0.11 39)", "oklch(45% 0.15 39)", "oklch(55% 0.18 39)", "oklch(65% 0.19 39)", "oklch(74% 0.14 39)", "oklch(84% 0.08 39)", "oklch(95% 0.025 39)"]
+      },
+      "ink-black": {
+        "role": "neutral",
+        "displayName": "Ink Black",
+        "canonical": "oklch(15% 0.004 300)",
+        "tonalRamp": ["oklch(15% 0.004 300)", "oklch(25% 0.004 300)", "oklch(35% 0.004 300)", "oklch(45% 0.003 300)", "oklch(55% 0.003 300)", "oklch(68% 0.002 300)", "oklch(82% 0.002 300)", "oklch(95% 0.001 300)"]
+      },
+      "paper-grey": { "role": "neutral", "displayName": "Paper Grey", "canonical": "oklch(96.5% 0.002 106)" },
+      "white": { "role": "neutral", "displayName": "White" },
+      "graphite-text": { "role": "neutral", "displayName": "Graphite Text" },
+      "ash-grey": { "role": "neutral", "displayName": "Ash Grey" },
+      "night-blue": { "role": "neutral", "displayName": "Night Blue (template body fallback)" },
+      "black-stroke": { "role": "neutral", "displayName": "Black Stroke" },
+      "stroke-light": { "role": "neutral", "displayName": "Stroke Light" },
+      "fill-grey": { "role": "neutral", "displayName": "Fill Grey" },
+      "acid-lime": { "role": "tertiary", "displayName": "Acid Lime (template leftover, do not use)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero and inner-page hero titles (.primary-title), orange on Ink Black." },
+      "headline": { "displayName": "Headline", "purpose": "Section headlines (.secondary-title), uppercase." },
+      "title": { "displayName": "Title", "purpose": "Card titles and project section titles." },
+      "body": { "displayName": "Body (Quicksand)", "purpose": "Descriptions, .description-regular." },
+      "body-geist": { "displayName": "Body (Geist)", "purpose": "Default body text, project write-ups, testimonials." },
+      "label": { "displayName": "Eyebrow", "purpose": "Section eyebrows (.section-title-text) with an orange dot." },
+      "button": { "displayName": "Button", "purpose": "Button and nav labels, uppercase." },
+      "heading-base": { "displayName": "Anton (template h1–h6 default)", "purpose": "Fallback heading face; most heading classes override it." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out-quart", "value": "cubic-bezier(0.165, 0.84, 0.44, 1)", "purpose": "Every Webflow interaction on the site." },
+      { "name": "reveal", "value": "opacity 0→1, translateY 100px→0, 1000ms outQuart (delays 300/600ms)", "purpose": "Blocks entering the viewport (data-reveal)." },
+      { "name": "heading-rise", "value": "skew 5°→0, translateY 100px→0, opacity 0→1, 1000ms outQuart", "purpose": "Headings entering (data-reveal-heading)." },
+      { "name": "button-swap", "value": "label translateY ±100px, icon ±100%, 500ms outQuart", "purpose": "Button hover." },
+      { "name": "marquee", "value": "translateX 0→-100%, 40s linear, infinite", "purpose": "Client logo strip." },
+      { "name": "image-zoom", "value": "scale 1→1.05, 1s", "purpose": "Project card image hover." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "479px" },
+      { "name": "mobile-landscape", "value": "767px" },
+      { "name": "tablet", "value": "991px" },
+      { "name": "wide", "value": "1280px (min-width)" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Orange pill with a two-line label mask and arrow icon; the site's only call to action style.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><span class=\"ds-btn-mask\"><span class=\"ds-btn-text\">Kontaktiraj nas</span><span class=\"ds-btn-text ds-btn-hover\">Kontaktiraj nas</span></span><span class=\"ds-btn-icon\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\"><path d=\"M3 11L11 3M11 3H4.5M11 3V9.5\" stroke=\"#f3f3f2\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:12px;background:#eb5624;color:#fff;border:1px solid #fff3;border-radius:120px;padding:1rem 1rem 1rem 1.5rem;font-family:Quicksand,Arial,sans-serif;font-weight:600;font-size:1rem;text-transform:uppercase;text-decoration:none}.ds-btn-mask{position:relative;display:block;overflow:hidden;height:1.5em;line-height:1.5em}.ds-btn-text{display:block;transition:transform 500ms cubic-bezier(.165,.84,.44,1)}.ds-btn-hover{position:absolute;inset:0;transform:translateY(100%)}.ds-btn-primary:hover .ds-btn-text{transform:translateY(-100%)}.ds-btn-primary:hover .ds-btn-hover{transform:translateY(0)}.ds-btn-icon{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#0d0c0e33}.ds-btn-primary:focus-visible{outline:2px solid #0d0c0e;outline-offset:3px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Dark navbar: logo left, pill links centre (current = white pill), orange Kontakt pill right.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-logo\">UNLIKE</span><div class=\"ds-nav-links\"><a class=\"ds-nav-link ds-current\" href=\"#\">Domov</a><a class=\"ds-nav-link\" href=\"#\">O nas</a><a class=\"ds-nav-link\" href=\"#\">Projekti</a></div><a class=\"ds-nav-button\" href=\"#\">Kontakt</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#0d0c0e;border-bottom:1px solid #000;padding:20px 24px}.ds-nav-logo{font-family:'Futura Condensed',Arial,sans-serif;font-weight:700;font-size:32px;color:#fff}.ds-nav-links{display:flex;gap:8px}.ds-nav-link{font-family:Quicksand,Arial,sans-serif;font-weight:600;font-size:16px;text-transform:uppercase;color:#fff;text-decoration:none;padding:.5rem 16px;border-radius:360px;transition:background .3s,color .3s}.ds-nav-link:hover,.ds-nav-link.ds-current{background:#fff;color:#0d0c0e}.ds-nav-button{font-family:Quicksand,Arial,sans-serif;font-weight:600;font-size:1rem;text-transform:uppercase;color:#f3f3f2;background:#eb5624;border-radius:120px;padding:18px 24px;text-decoration:none}.ds-nav-link:focus-visible,.ds-nav-button:focus-visible{outline:2px solid #eb5624;outline-offset:2px}"
+    },
+    {
+      "name": "Service Badge",
+      "kind": "chip",
+      "refersTo": "service-badge",
+      "description": "Orange chip listing a service on project pages; text matches src/data/services.ts.",
+      "html": "<div class=\"ds-badges\"><span class=\"ds-badge\">Video vsebina kratkega formata</span><span class=\"ds-badge\">Social media management</span></div>",
+      "css": ".ds-badges{display:flex;flex-wrap:wrap;gap:1rem}.ds-badge{background:#eb5624;color:#f3f3f2;border-radius:1rem;padding:.5rem .75rem;font-family:Quicksand,Arial,sans-serif;font-size:1.125rem}"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "project-card-image",
+      "description": "Portrait work image in a 3rem frame, zooms on hover; condensed uppercase title below.",
+      "html": "<a class=\"ds-project\" href=\"#\"><div class=\"ds-project-frame\"><div class=\"ds-project-img\"></div></div><h6 class=\"ds-project-title\">Cubo golf</h6></a>",
+      "css": ".ds-project{display:block;width:280px;text-decoration:none;background:#0d0c0e;padding:16px}.ds-project-frame{border-radius:3rem;overflow:hidden;aspect-ratio:4/5}.ds-project-img{width:100%;height:100%;background:#29282a;transition:transform 1s cubic-bezier(.165,.84,.44,1)}.ds-project:hover .ds-project-img{transform:scale(1.05)}.ds-project-title{margin:16px 0 0;font-family:'Futura Condensed',Arial,sans-serif;font-weight:700;font-size:2rem;text-transform:uppercase;color:#fff}.ds-project:focus-visible{outline:2px solid #eb5624;outline-offset:4px}"
+    },
+    {
+      "name": "Service Card",
+      "kind": "card",
+      "refersTo": "service-card",
+      "description": "Square Ink Black tile that turns Signal Orange with black text on hover.",
+      "html": "<div class=\"ds-service\"><h5 class=\"ds-service-title\">Video vsebina kratkega formata</h5><p class=\"ds-service-text\">Reels, TikToki in Shorts, ki ustavijo palec.</p></div>",
+      "css": ".ds-service{width:320px;min-height:20rem;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px;background:#0d0c0e;color:#fff;padding:2.625rem 2.625rem 1.375rem;transition:background .4s,color .4s}.ds-service:hover{background:#eb5624;color:#0d0c0e}.ds-service-title{margin:0;font-family:'Futura Condensed',Arial,sans-serif;font-weight:700;font-size:2rem;text-transform:uppercase}.ds-service-text{margin:0;font-family:Quicksand,Arial,sans-serif;font-size:16px;line-height:1.5}"
+    },
+    {
+      "name": "Section Header",
+      "kind": "custom",
+      "refersTo": "label",
+      "description": "Eyebrow with orange dot on the left, uppercase condensed headline on the right, on a 1px black seam.",
+      "html": "<section class=\"ds-section\"><div class=\"ds-head\"><span class=\"ds-eyebrow\">Naši projekti</span><h2 class=\"ds-headline\">Kar govori <span class=\"ds-hl\">unlike</span></h2></div></section>",
+      "css": ".ds-section{background:#f3f3f2;border-top:1px solid #000;padding:5rem 15px}.ds-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}.ds-eyebrow{display:flex;align-items:center;gap:10px;font-family:Quicksand,Arial,sans-serif;font-weight:600;font-size:1.25rem;letter-spacing:.05em;text-transform:uppercase;color:#0d0c0e}.ds-eyebrow::before{content:'';width:10px;height:10px;border-radius:50%;background:#eb5624}.ds-headline{margin:0;text-align:right;font-family:'Futura Condensed',Arial,sans-serif;font-weight:700;font-size:4rem;line-height:1.1;letter-spacing:-.02em;text-transform:uppercase;color:#0d0c0e}.ds-hl{color:#eb5624;letter-spacing:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Loud Studio Wall",
+    "overview": "A studio wall in two moods: near-black rooms with huge orange condensed poster type (hero, projects, CTA, footer) and warm paper-grey rooms where black condensed headlines and small rounded body text do the reading. Every section starts on a hard 1px black seam. The personality is cheeky and confident; hierarchy comes from scale and a single orange, never decoration. Motion is part of the identity: headings rise and un-skew, blocks slide up and fade in, buttons swap label and arrow, logos drift, team photos open behind an orange curtain.",
+    "keyCharacteristics": [
+      "One accent, Signal Orange (#eb5624), on Ink Black or Paper Grey.",
+      "Poster-scale Futura Condensed uppercase headlines against friendly Quicksand and Geist text.",
+      "Full-width bands with a 1px black top border, alternating dark and light.",
+      "Pill buttons and nav links, 3rem frames on work images, square service tiles.",
+      "Entrance motion at 1000ms outQuart on headings and blocks."
+    ],
+    "rules": [
+      { "name": "The One Orange Rule", "body": "Orange is the only chromatic colour on any screen; template lime, pink and blue are never introduced.", "section": "colors" },
+      { "name": "The Two Grounds Rule", "body": "A section is Ink Black or Paper Grey. Orange is for type, buttons, badges and hover, never a full-section ground.", "section": "colors" },
+      { "name": "The Uppercase Shout Rule", "body": "Display, headline and eyebrow text is uppercase; body text never is.", "section": "typography" },
+      { "name": "The No-New-Faces Rule", "body": "Only Futura Condensed, Quicksand, Geist, Anton and Futura are used.", "section": "typography" },
+      { "name": "The Hard Seam Rule", "body": "Every section begins with a 1px black top border; bands butt together.", "section": "elevation" },
+      { "name": "The Flat Poster Rule", "body": "No shadows, glows, blurs or gradients; make it orange or bigger instead.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do build new sections from the existing Webflow classes (section > container, .section-title + .secondary-title, .primary-button.primary-color, .project-grid, .service-grid).",
+      "Do keep every section a full-width band with the 1px black top border.",
+      "Do use Signal Orange for the one thing to look at.",
+      "Do write headlines short and uppercase; let body copy explain.",
+      "Do frame work images with the 3rem radius and use real client imagery.",
+      "Do give new elements data-reveal / data-reveal-heading and respect prefers-reduced-motion.",
+      "Do check changes at 1440, 991, 768 and 390px."
+    ],
+    "donts": [
+      "Don't edit public/webflow/** or rename Webflow classes.",
+      "Don't add a second accent colour or gradients.",
+      "Don't add drop shadows, glassmorphism or blurred backgrounds.",
+      "Don't set body text in Futura Condensed or headlines in Quicksand.",
+      "Don't put orange text on orange, or white body text on Paper Grey.",
+      "Don't add new fonts, icon sets or a CSS framework.",
+      "Don't add stock photography."
+    ]
+  }
+}

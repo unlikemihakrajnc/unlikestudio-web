@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+// Webflow shipped this page with the template's title ("Velvet Grid …"); replaced. noindex below.
+const seo = {
+  title: 'Stran ne obstaja – Unlike Studios',
+  description: 'Strani, ki jo iščete, ni. Vrnite se na domačo stran Unlike Studios.',
+  wfPage: '68c991d46bc0c4704d1d42b7',
+};
+---
+
+<BaseLayout {...seo} noindex>
+  <div class="utility-page-wrap error">
+    <div class="container">
+      <div class="error-box">
+        <img
+          src="/images/68c991d46bc0c4704d1d430b_404.svg"
+          alt="404"
+          style="opacity:0"
+          data-w-id="682c595ccb5c29c1ac03507200000000000c"
+          class="error-image"
+        />
+        <div data-w-id="682c595ccb5c29c1ac03507200000000000f" style="opacity:0" class="error-text">
+          Oops! Page Not Found
+        </div>
+        <a href="/" data-w-id="d4193c5a-8ae0-99c2-71fe-e4597d721024" style="opacity:0" class="secondary-button w-inline-block">
+          <div class="primary-button-content">
+            <div class="primary-button-text-wrap">
+              <div class="primary-button-text white">Back to Home</div>
+              <div class="primary-button-hover-text white">Back to Home</div>
+            </div>
+            <div class="error-button">
+              <div class="primary-button-icon-box">
+                <div class="primary-button-icon-wrap">
+                  <img
+                    style="-webkit-transform:translate3d(0%, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0%, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0%, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0%, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)"
+                    loading="lazy"
+                    alt=""
+                    src="/images/68c991d46bc0c4704d1d42d2_Button%20Icon.svg"
+                    class="primary-button-icon"
+                  />
+                  <img
+                    style="-webkit-transform:translate3d(-100%, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-100%, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-100%, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-100%, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)"
+                    loading="lazy"
+                    alt=""
+                    src="/images/68c991d46bc0c4704d1d42d2_Button%20Icon.svg"
+                    class="primary-button-hover-icon"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

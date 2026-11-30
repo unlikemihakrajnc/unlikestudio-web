@@ -1,0 +1,189 @@
+---
+import { optimizedSrcset } from '../../utils/responsive';
+/**
+ * Project detail page — template of the Webflow "projekti/*" pages, markup 1:1.
+ * Content comes from src/content/projects/<slug>.md.
+ */
+import { getCollection } from 'astro:content';
+import { marked } from 'marked';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+const d = project.data;
+const md = (s: string) => (marked.parse(s.trim(), { async: false }) as string).replace(/<ul>/g, '<ul role="list">');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: d.title,
+    description: d.seo.description ?? d.tagline,
+    image: d.seo.ogImage ? new URL(d.seo.ogImage, site.url).href : undefined,
+    creator: { '@type': 'Organization', name: site.name, url: site.url },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Domov', item: site.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Projekti', item: site.url + '/project' },
+      { '@type': 'ListItem', position: 3, name: d.title, item: `${site.url}/projekti/${project.id}` },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={d.seo.title}
+  description={d.seo.description}
+  ogTitle={d.seo.ogTitle}
+  ogDescription={d.seo.ogDescription}
+  ogImage={d.seo.ogImage ?? d.cover}
+  wfPage={d.webflowPageId ?? site.defaultProjectPageId}
+  jsonLd={jsonLd}
+>
+  <div class="page-wrapper">
+    <Navbar variant="project" />
+    <section class="section project-hero">
+      <div class="container">
+        <div class="project-single-title-wrap">
+          <div class="animation-content-wrap">
+            <div class="animation-content">
+              <h2 aria-level="1" class="secondary-title capitalize project-title">
+                {d.title}
+              </h2>
+            </div>
+          </div>
+          <div class="animation-content-wrap">
+            <div class="animation-content">
+              <p class="description-regular">{d.tagline}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section project-inner-single">
+      <div class="container">
+        <div class="project-single-top-wrap">
+          <div class="project-client-wrap">
+            <div class="project-client-single-box">
+              <div class="large-description-medium gray-color">Storitve katere smo izvedli</div>
+              <div class="project-services-wrap">
+                {d.services.map((s) => (
+                  <div class="project-services-badge">
+                    <div class="project-services-badge-text">{s}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="project-bottom-flex-box">
+          {d.sections.map((s) => (
+            <div class="project-single-content-box">
+              <h5 aria-level="2" class="project-single-title">
+                <strong>{s.title}</strong>
+              </h5>
+              <div class="project-single-content">
+                <div class="project-post" set:html={md(s.body)} />
+              </div>
+            </div>
+          ))}
+          {d.videos.length > 0 && (
+            <div class="project-single-content-box last">
+              <h5 aria-level="2" class="project-single-title">
+                {d.videosTitle}
+              </h5>
+              <div class="project-single-content">
+                <div class="w-embed">
+                  <div class="project-post w-richtext">
+                    {d.videos.map((v) =>
+                      'label' in v ? (
+                        <p>
+                          <strong>{v.label}</strong>
+                        </p>
+                      ) : (
+                        <figure class="w-richtext-figure-type-video w-richtext-align-fullwidth" style="padding-bottom:56.206%">
+                          <div>
+                            <iframe
+                              src={`https://www.youtube.com/embed/${v.youtubeId}`}
+                              title={v.title}
+                              frameborder="0"
+                              allowfullscreen
+                              loading="lazy"
+                            ></iframe>
+                          </div>
+                        </figure>
+                      ),
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+          {d.gallery && (
+            <div class="project-single-content-box last">
+              <h5 aria-level="2" class="project-single-title">
+                {d.gallery.title}
+              </h5>
+              <div class="project-single-content">
+                <div class="w-embed">
+                  <style is:inline>
+                    .project-gallery {
+                      align-items: stretch;
+                    }
+                    .project-gallery figure {
+                      margin: 0 !important;
+                      max-width: 100% !important;
+                      width: 100% !important;
+                      height: 100%;
+                    }
+                    .project-gallery figure > div {
+                      display: block !important;
+                      width: 100%;
+                      height: 100%;
+                    }
+                    .project-gallery img {
+                      display: block;
+                      width: 100%;
+                      height: 100%;
+                      object-fit: cover;
+                    }
+                  </style>
+                  <div class="project-gallery w-richtext">
+                    {d.gallery.images.map((im) => {
+                      const o = optimizedSrcset(im.src);
+                      return (
+                        <figure class="w-richtext-figure-type-image w-richtext-align-fullwidth">
+                          <div>
+                            <img
+                              src={o?.src ?? im.src}
+                              srcset={o?.srcset}
+                              sizes={o ? '(max-width: 767px) 50vw, (max-width: 991px) 33vw, 300px' : undefined}
+                              alt={im.alt}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                        </figure>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+    <Footer />
+  </div>
+</BaseLayout>

@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-11-28T13:22:24.426Z",
+        "reason": "DESIGN.md: Geist is one of the site's sanctioned faces from the original Webflow site (1:1 migration, No-New-Faces rule)"
+      }
+    ]
+  }
+}

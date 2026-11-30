@@ -1,0 +1,19 @@
+---
+/** "Naše storitve" grid (home). Data: src/data/services.ts */
+import { services } from '../data/services';
+---
+
+<div class="collection-list service-grid">
+  {services.map((s) => (
+    <div class="collection-item">
+      <div class="service-card">
+        <div class="service-card-title-box-two">
+          <div class="service-card-title-box">
+            <h3 class="service-card-title">{s.title}</h3>
+            <div class="primary-text-regular center">{s.description}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>

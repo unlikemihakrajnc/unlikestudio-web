@@ -1,0 +1,34 @@
+---
+/** "Ekipa" cards (/about) with the orange curtain photo reveal. Data: src/data/team.ts */
+import { team } from '../data/team';
+---
+
+<div class="section-team-wrap">
+  {team.map((m) => (
+    <div class="team-card-wrap">
+      <div class="team-card-image-wrap">
+        <img
+          src={m.photo.src}
+          loading="lazy"
+          sizes={m.photo.sizes}
+          srcset={m.photo.srcset}
+          alt={m.photo.alt ?? ''}
+          class={m.photo.extraClass ? `team-card-image ${m.photo.extraClass}` : 'team-card-image'}
+        />
+        <div data-w-id={m.revealId} style="display:flex" class="image-show-style">
+          {[0, 1, 2].map(() => (
+            <div class="bg-column-mask">
+              <div style="width:100%" class="bg-color-column" />
+              <div style="width:100%" class="primary-color-column" />
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="team-card-content-wrap">
+        {/* prettier-ignore */}
+        <h3 class="team-card-title">{m.firstName}<span class="text-break"> </span>{m.lastName}</h3>
+        <div class="team-card-position">{m.position}</div>
+      </div>
+    </div>
+  ))}
+</div>
