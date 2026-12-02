@@ -1,41 +1,153 @@
 /*
- * Hover motion for buttons added AFTER the Webflow migration (no data-w-id).
- * Mirrors Webflow's "Primary Button Hover In/Out": label slides up and is replaced by its copy,
- * arrow icon exits top-right while its copy enters from bottom-left. 500 ms outQuart.
- * Buttons that still carry a data-w-id are animated by webflow.js and are left alone.
+ * Motion start states and hover motion. Inlined into <head> by BaseLayout; behaviour is in site.js.
+ * Start states apply only when JS runs (html.js) and the visitor has not asked for reduced motion,
+ * so without JS every element is simply visible.
  */
-.primary-button:not([data-w-id]) .primary-button-text,
-.primary-button:not([data-w-id]) .primary-button-hover-text,
-.primary-button:not([data-w-id]) .primary-button-icon,
-.primary-button:not([data-w-id]) .primary-button-hover-icon,
-.nav-button:not([data-w-id]) .primary-button-text,
-.nav-button:not([data-w-id]) .primary-button-hover-text {
-  transition: transform 500ms cubic-bezier(0.165, 0.84, 0.44, 1);
+:root {
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
 }
-.primary-button:not([data-w-id]) .primary-button-hover-text,
-.nav-button:not([data-w-id]) .primary-button-hover-text {
-  transform: translate3d(0, 100px, 0);
+
+@media (prefers-reduced-motion: no-preference) {
+  /* data-reveal: slide in + fade (site.js adds .is-in on scroll into view) */
+  .js [data-reveal]:not(.is-in) {
+    opacity: 0;
+    transform: translate3d(0, 100px, 0);
+  }
+  .js [data-reveal='left']:not(.is-in) {
+    transform: translate3d(-100px, 0, 0);
+  }
+  .js [data-reveal='right']:not(.is-in) {
+    transform: translate3d(100px, 0, 0);
+  }
+  .js [data-reveal='fade']:not(.is-in) {
+    transform: none;
+  }
+
+  /* data-reveal-heading: heading rises and un-skews */
+  .js [data-reveal-heading]:not(.is-in) .animation-content {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0) skew(0, 5deg);
+  }
+
+  /* data-curtain: orange columns cover the photo, then collapse (200 ms + 800 ms) */
+  .js [data-curtain] {
+    display: flex;
+  }
+  .js [data-curtain].is-in .bg-color-column {
+    width: 0;
+    transition: width 200ms cubic-bezier(1, 0, 0, 1);
+  }
+  .js [data-curtain].is-in .primary-color-column {
+    width: 0;
+    transition: width 800ms cubic-bezier(0.785, 0.135, 0.15, 0.86) 200ms;
+  }
+  .js [data-curtain].is-done {
+    display: none;
+  }
+
+  /* data-reveal-line: divider grows to full width */
+  .js [data-reveal-line]:not(.is-in) {
+    width: 0;
+  }
+  .js [data-reveal-line] {
+    transition: width 1500ms ease;
+  }
+
+  /* data-counter: odometer columns roll down into place */
+  .js [data-counter] .counter-digit-item {
+    transform: translate3d(0, -100%, 0);
+  }
+  .js [data-counter].is-in .counter-digit-item {
+    transform: none;
+    transition: transform 1000ms linear;
+  }
+  .js [data-counter].is-in .counter-digit-item.second {
+    transition-duration: 1500ms;
+  }
+
+  /* client logo strip: each copy drifts one full width left, endlessly */
+  .sponsor-image-wrap {
+    animation: logo-strip 40s linear infinite;
+  }
 }
-.primary-button:not([data-w-id]) .primary-button-hover-icon {
+@keyframes logo-strip {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+/* Main navbar: the black logo and hamburger fade in as the bar fills on scroll (site.js). */
+.navbar[data-nav='main'] .navbar-logo-image.dark,
+.navbar[data-nav='main'] .nav-hamburger-icon.dark {
+  opacity: 0;
+}
+
+/* Mobile menu (≤991px): opened by the hamburger, drops down under the bar. */
+@media screen and (max-width: 991px) {
+  .ui-nav-menu.is-open {
+    display: block !important;
+    position: fixed;
+    top: var(--nav-bottom, 0);
+    left: 0;
+    right: 0;
+    min-width: 200px;
+  }
+  .nav-link.is-current {
+    background-color: white !important;
+  }
+}
+
+/*
+ * Button hover: the label slides up and is replaced by its copy; the arrow exits top-right while its
+ * copy enters from bottom-left. 500 ms outQuart.
+ */
+.primary-button .primary-button-text,
+.secondary-button .primary-button-text,
+.primary-button .primary-button-hover-text,
+.secondary-button .primary-button-hover-text,
+.primary-button .primary-button-icon,
+.secondary-button .primary-button-icon,
+.primary-button .primary-button-hover-icon,
+.secondary-button .primary-button-hover-icon,
+.nav-button .primary-button-text,
+.nav-button .primary-button-hover-text {
+  transition: transform 500ms var(--ease-out-quart);
+}
+.primary-button .primary-button-hover-text,
+.secondary-button .primary-button-hover-text,
+.nav-button .primary-button-hover-text {
+  transform: translate3d(0, 100%, 0);
+}
+.primary-button .primary-button-hover-icon,
+.secondary-button .primary-button-hover-icon {
   transform: translate3d(-100%, 100%, 0);
 }
-.primary-button:not([data-w-id]):hover .primary-button-text,
-.nav-button:not([data-w-id]):hover .primary-button-text {
-  transform: translate3d(0, -100px, 0);
+.primary-button:hover .primary-button-text,
+.secondary-button:hover .primary-button-text,
+.nav-button:hover .primary-button-text {
+  transform: translate3d(0, -100%, 0);
 }
-.primary-button:not([data-w-id]):hover .primary-button-hover-text,
-.nav-button:not([data-w-id]):hover .primary-button-hover-text {
+.primary-button:hover .primary-button-hover-text,
+.secondary-button:hover .primary-button-hover-text,
+.nav-button:hover .primary-button-hover-text {
   transform: translate3d(0, 0, 0);
 }
-.primary-button:not([data-w-id]):hover .primary-button-icon {
+.primary-button:hover .primary-button-icon,
+.secondary-button:hover .primary-button-icon {
   transform: translate3d(100%, -100%, 0);
 }
-.primary-button:not([data-w-id]):hover .primary-button-hover-icon {
+.primary-button:hover .primary-button-hover-icon,
+.secondary-button:hover .primary-button-hover-icon {
   transform: translate3d(0, 0, 0);
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .primary-button:not([data-w-id]) *,
-  .nav-button:not([data-w-id]) * {
+  .primary-button *,
+  .secondary-button *,
+  .nav-button * {
     transition: none !important;
   }
 }

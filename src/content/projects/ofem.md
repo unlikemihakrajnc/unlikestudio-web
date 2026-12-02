@@ -6,14 +6,13 @@ services:
   - "Video vsebina kratkega formata"
 order: 18
 featured: false
-cover: "/images/6adc6c7003a362c36162398a_ofem.webp"
+cover: "/images/ofem.webp"
 coverAlt: "OFEM – Unlike Studios"
-coverSrcset: "/images/6adc6c7003a362c36162398a_ofem-p-500.webp 500w, /images/6adc6c7003a362c36162398a_ofem.webp 600w"
+coverSrcset: "/images/ofem-500.webp 500w, /images/ofem.webp 600w"
 seo:
   title: "OFEM - Unlike Studios"
   description: "Evropski mladinski olimpijski festival."
-  ogImage: "/images/6adc6c7003a362c36162398a_ofem.webp"
-webflowPageId: "6adc668b6e2eedb06b1ca177"
+  ogImage: "/images/ofem.webp"
 sections:
   - title: "CILJI STRANKE"
     body: |

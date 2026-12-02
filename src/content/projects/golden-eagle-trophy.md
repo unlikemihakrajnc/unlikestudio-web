@@ -6,14 +6,13 @@ services:
   - "Video produkcija"
 order: 13
 featured: false
-cover: "/images/6adc6c701edfc7067a7d340c_golden%20eagle.webp"
+cover: "/images/golden-eagle.webp"
 coverAlt: "Golden Eagle Trophy – Unlike Studios"
-coverSrcset: "/images/6adc6c701edfc7067a7d340c_golden%20eagle-p-500.webp 500w, /images/6adc6c701edfc7067a7d340c_golden%20eagle.webp 600w"
+coverSrcset: "/images/golden-eagle-500.webp 500w, /images/golden-eagle.webp 600w"
 seo:
   title: "Golden Eagle Trophy - Unlike Studios"
   description: "Prestižen golf turnir, ki ga organizira združenje Rising Eagles Golf Alliance (REGA) in poteka na Golf Trnovo v Ljubljani."
-  ogImage: "/images/6adc6c701edfc7067a7d340c_golden%20eagle.webp"
-webflowPageId: "6adc6688df0e5d135dc9136d"
+  ogImage: "/images/golden-eagle.webp"
 sections:
   - title: "CILJI STRANKE"
     body: |

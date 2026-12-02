@@ -1,7 +1,7 @@
 ---
 import { optimizedSrcset } from '../../utils/responsive';
 /**
- * Project detail page — template of the Webflow "projekti/*" pages, markup 1:1.
+ * Project detail page template (/projekti/<slug>).
  * Content comes from src/content/projects/<slug>.md.
  */
 import { getCollection } from 'astro:content';
@@ -47,7 +47,6 @@ const jsonLd = [
   ogTitle={d.seo.ogTitle}
   ogDescription={d.seo.ogDescription}
   ogImage={d.seo.ogImage ?? d.cover}
-  wfPage={d.webflowPageId ?? site.defaultProjectPageId}
   jsonLd={jsonLd}
 >
   <div class="page-wrapper">
@@ -103,15 +102,15 @@ const jsonLd = [
                 {d.videosTitle}
               </h5>
               <div class="project-single-content">
-                <div class="w-embed">
-                  <div class="project-post w-richtext">
+                <div class="ui-embed">
+                  <div class="project-post ui-richtext">
                     {d.videos.map((v) =>
                       'label' in v ? (
                         <p>
                           <strong>{v.label}</strong>
                         </p>
                       ) : (
-                        <figure class="w-richtext-figure-type-video w-richtext-align-fullwidth" style="padding-bottom:56.206%">
+                        <figure class="ui-richtext-figure-type-video ui-richtext-align-fullwidth" style="padding-bottom:56.206%">
                           <div>
                             <iframe
                               src={`https://www.youtube.com/embed/${v.youtubeId}`}
@@ -135,7 +134,7 @@ const jsonLd = [
                 {d.gallery.title}
               </h5>
               <div class="project-single-content">
-                <div class="w-embed">
+                <div class="ui-embed">
                   <style is:inline>
                     .project-gallery {
                       align-items: stretch;
@@ -158,11 +157,11 @@ const jsonLd = [
                       object-fit: cover;
                     }
                   </style>
-                  <div class="project-gallery w-richtext">
+                  <div class="project-gallery ui-richtext">
                     {d.gallery.images.map((im) => {
                       const o = optimizedSrcset(im.src);
                       return (
-                        <figure class="w-richtext-figure-type-image w-richtext-align-fullwidth">
+                        <figure class="ui-richtext-figure-type-image ui-richtext-align-fullwidth">
                           <div>
                             <img
                               src={o?.src ?? im.src}

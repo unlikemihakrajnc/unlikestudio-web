@@ -1,4 +1,4 @@
-/* Self-hosted Google Fonts (Anton, Geist). Same files Webflow loaded from Google; hosted locally for GDPR + speed. */
+/* Self-hosted Google Fonts (Anton, Geist); hosted locally for GDPR + speed. */
 /* latin-ext */
 @font-face {
   font-family: 'Anton';
@@ -37,10 +37,8 @@
 }
 
 /*
- * WOFF2 versions of the two Webflow fonts that render above the fold.
- * The Webflow CSS (public/webflow/**, never edited) declares the same faces as .ttf; because this file
- * loads after it, these later @font-face rules win and the browser downloads only the WOFF2
- * (~58 KB instead of ~195 KB). Subset to Latin + Latin Extended (č š ž ć đ …). Preloaded in BaseLayout.
+ * The two brand fonts that render above the fold, as WOFF2 subset to Latin + Latin Extended
+ * (č š ž ć đ …). Preloaded in BaseLayout.
  */
 @font-face {
   font-family: 'Futura Condensed';

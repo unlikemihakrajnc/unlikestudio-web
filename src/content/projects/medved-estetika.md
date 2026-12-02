@@ -7,14 +7,13 @@ services:
 order: 4
 featured: true
 featuredOrder: 2
-cover: "/images/6adc6c70126e559ff7f54cbb_medved%20estetika.webp"
+cover: "/images/medved-estetika.webp"
 coverAlt: "Medved Estetika – Unlike Studios"
-coverSrcset: "/images/6adc6c70126e559ff7f54cbb_medved%20estetika-p-500.webp 500w, /images/6adc6c70126e559ff7f54cbb_medved%20estetika.webp 600w"
+coverSrcset: "/images/medved-estetika-500.webp 500w, /images/medved-estetika.webp 600w"
 seo:
   title: "Medved Estetika - Unlike Studios"
   description: "Medved Estetika je estetska klinika v Ljubljani, specializirana za plastično kirurgijo in estetsko medicino."
-  ogImage: "/images/6adc6c70126e559ff7f54cbb_medved%20estetika.webp"
-webflowPageId: "6adc66815b98fe756f72edeb"
+  ogImage: "/images/medved-estetika.webp"
 sections:
   - title: "CILJI STRANKE"
     body: |

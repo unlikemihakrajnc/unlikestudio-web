@@ -6,14 +6,13 @@ services:
   - "Video vsebina kratkega formata"
 order: 19
 featured: false
-cover: "/images/6adc6c71201fda999cc277ce_world%20game.webp"
+cover: "/images/world-game.webp"
 coverAlt: "The world game – Unlike Studios"
-coverSrcset: "/images/6adc6c71201fda999cc277ce_world%20game-p-500.webp 500w, /images/6adc6c71201fda999cc277ce_world%20game.webp 600w"
+coverSrcset: "/images/world-game-500.webp 500w, /images/world-game.webp 600w"
 seo:
   title: "The world game - Unlike Studios"
   description: "The world game je podjetje, ki ustvarja izobraževalne in zabavne namizne igre s poudarkom na geografiji."
-  ogImage: "/images/6adc6c71201fda999cc277ce_world%20game.webp"
-webflowPageId: "6adc668b6d54b32c31fc8bab"
+  ogImage: "/images/world-game.webp"
 sections:
   - title: "CILJI STRANKE"
     body: |

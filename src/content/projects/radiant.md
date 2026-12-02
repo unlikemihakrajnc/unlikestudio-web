@@ -8,14 +8,13 @@ services:
   - "Grafično oblikovanje"
 order: 17
 featured: false
-cover: "/images/6adc6c702e488f9ec823cd25_radiant.webp"
+cover: "/images/radiant.webp"
 coverAlt: "Radiant – Unlike Studios"
-coverSrcset: "/images/6adc6c702e488f9ec823cd25_radiant-p-500.webp 500w, /images/6adc6c702e488f9ec823cd25_radiant.webp 600w"
+coverSrcset: "/images/radiant-500.webp 500w, /images/radiant.webp 600w"
 seo:
   title: "Radiant - Unlike Studios"
   description: "Ecommerce startup, specializiran za izdelke s področja dobrega počutja in osebne rasti."
-  ogImage: "/images/6adc6c702e488f9ec823cd25_radiant.webp"
-webflowPageId: "6adc668a6e2eedb06b1ca12d"
+  ogImage: "/images/radiant.webp"
 sections:
   - title: "CILJI STRANKE"
     body: |

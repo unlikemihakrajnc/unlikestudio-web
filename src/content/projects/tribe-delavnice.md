@@ -6,14 +6,13 @@ services:
   - "Video produkcija"
 order: 11
 featured: false
-cover: "/images/6adc6c708066dde8cad4ef6a_tribe%20delavnica.webp"
+cover: "/images/tribe-delavnica.webp"
 coverAlt: "Tribe delavnice – Unlike Studios"
-coverSrcset: "/images/6adc6c708066dde8cad4ef6a_tribe%20delavnica-p-500.webp 500w, /images/6adc6c708066dde8cad4ef6a_tribe%20delavnica.webp 600w"
+coverSrcset: "/images/tribe-delavnica-500.webp 500w, /images/tribe-delavnica.webp 600w"
 seo:
   title: "Tribe delavnice - Unlike Studios"
   description: "Delavnice za osebnostno in duhovno rast, ki potekajo v Sloveniji, predvsem v Bohinju in Ljubljani. Namenjene so posameznikom, ki želijo poglobiti stik s seboj, premagati notranje blokade ter razviti večjo čustveno in telesno prisotnost."
-  ogImage: "/images/6adc6c708066dde8cad4ef6a_tribe%20delavnica.webp"
-webflowPageId: "6adc6686925e73bd94eab5e3"
+  ogImage: "/images/tribe-delavnica.webp"
 sections:
   - title: "CILJI STRANKE"
     body: |

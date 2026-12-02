@@ -1,9 +1,9 @@
 ---
-/** Site footer (Webflow symbol, markup 1:1). Contact data lives in src/data/site.ts but is mirrored here verbatim. */
+/** Site footer. Contact data lives in src/data/site.ts but is written out here as well. */
 import { pagePath } from '../utils/path';
 const path = pagePath(Astro.url);
 const isCur = (href: string) => href === path;
-const cls = (c: string, href: string) => (isCur(href) ? c + ' w--current' : c);
+const cls = (c: string, href: string) => (isCur(href) ? c + ' is-current' : c);
 const cur = (href: string) => (isCur(href) ? 'page' : undefined);
 ---
 
@@ -16,15 +16,16 @@ const cur = (href: string) => (isCur(href) ? 'page' : undefined);
             <a
               href="/"
               aria-label="Unlike Studios – domov"
-              data-w-id="908c6c46-6d83-4885-88fa-3f46d9d3ce42"
-              class={cls('footer-logo-box w-inline-block', '/')}
+              data-reveal
+              data-reveal-delay="400"
+              class={cls('footer-logo-box ui-inline-block', '/')}
               aria-current={cur('/')}
             >
               <img
                 sizes="120px"
-                srcset="/images/68db97c9a87eca27f424fec2_UNLIKE%20LOGO%20U.%20WHITE-p-500.webp 500w, /images/68db97c9a87eca27f424fec2_UNLIKE%20LOGO%20U.%20WHITE.webp 918w"
+                srcset="/images/unlike-logo-u-white-500.webp 500w, /images/unlike-logo-u-white.webp 918w"
                 alt=""
-                src="/images/68db97c9a87eca27f424fec2_UNLIKE%20LOGO%20U.%20WHITE.webp"
+                src="/images/unlike-logo-u-white.webp"
                 loading="lazy"
                 class="footer-logo"
               />
@@ -34,21 +35,21 @@ const cur = (href: string) => (isCur(href) ? 'page' : undefined);
         </div>
         <div class="footer-center-wrap">
           <div class="footer-contact-info-wrap">
-            <div data-w-id="908c6c46-6d83-4885-88fa-3f46d9d3ce55" class="footer-inner-contract-box">
+            <div data-reveal data-reveal-delay="400" class="footer-inner-contract-box">
               <div class="description-regular gray-light">E-mail</div>
-              <a href="mailto:info@unlikestudios.io?subject=Kontaktni%20obrazec" class="contact-link w-inline-block">
+              <a href="mailto:info@unlikestudios.io?subject=Kontaktni%20obrazec" class="contact-link ui-inline-block">
                 <div class="primary-text-regular white">info@unlikestudios.io</div>
               </a>
             </div>
-            <div data-w-id="908c6c46-6d83-4885-88fa-3f46d9d3ce5a" class="footer-inner-contract-box">
+            <div data-reveal data-reveal-delay="500" class="footer-inner-contract-box">
               <div class="description-regular gray-light">Telefon:</div>
-              <a href="tel:+38631376099" class="contact-link w-inline-block">
+              <a href="tel:+38631376099" class="contact-link ui-inline-block">
                 <div class="primary-text-regular white">+386 31 376 099</div>
               </a>
             </div>
           </div>
-          <div data-w-id="908c6c46-6d83-4885-88fa-3f46d9d3ce61" class="footer-single-widget v1">
-            <div id="w-node-_908c6c46-6d83-4885-88fa-3f46d9d3ce62-d9d3ce3c" class="footer-wized-title">
+          <div data-reveal data-reveal-delay="350" class="footer-single-widget v1">
+            <div id="footer-pages-title" class="footer-wized-title">
               Strani:
             </div>
             <a href="/" class={cls('footer-menu', '/')} aria-current={cur('/')}>
@@ -64,8 +65,8 @@ const cur = (href: string) => (isCur(href) ? 'page' : undefined);
               Kontakt
             </a>
           </div>
-          <div id="w-node-_908c6c46-6d83-4885-88fa-3f46d9d3ce72-d9d3ce3c" class="footer-single-widget-two">
-            <div data-w-id="908c6c46-6d83-4885-88fa-3f46d9d3ce73" class="footer-single-widget">
+          <div id="footer-social" class="footer-single-widget-two">
+            <div data-reveal data-reveal-delay="500" class="footer-single-widget">
               <div class="footer-wized-title">Socialna omrežja:</div>
               <a href="https://www.instagram.com/unlikestudios.io/" target="_blank" class="footer-menu">
                 Instagram
@@ -77,12 +78,12 @@ const cur = (href: string) => (isCur(href) ? 'page' : undefined);
           </div>
         </div>
       </div>
-      <div data-w-id="908c6c46-6d83-4885-88fa-3f46d9d3ce8b" class="plan-divider is-footer"></div>
+      <div data-reveal-line class="plan-divider is-footer"></div>
       <div class="footer-bottom-box">
-        <div data-w-id="908c6c46-6d83-4885-88fa-3f46d9d3ce8d" class="footer-bottom-content">
+        <div data-reveal data-reveal-delay="350" class="footer-bottom-content">
           Copyright | Unlike studios
         </div>
-        <a data-w-id="b5a2ed3b-72ea-cce7-7ecd-e59e2502fbf7" href="#" class="footer-bottom-content">
+        <a data-reveal data-reveal-delay="350" href="#" class="footer-bottom-content">
           splošni pogoji
         </a>
       </div>

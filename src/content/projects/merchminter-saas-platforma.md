@@ -6,14 +6,13 @@ services:
   - "Video vsebina kratkega formata"
 order: 15
 featured: false
-cover: "/images/6adc6c700f63c1ef2d4a13c2_merchminter.webp"
+cover: "/images/merchminter.webp"
 coverAlt: "MerchMinter (Saas platforma) – Unlike Studios"
-coverSrcset: "/images/6adc6c700f63c1ef2d4a13c2_merchminter-p-500.webp 500w, /images/6adc6c700f63c1ef2d4a13c2_merchminter.webp 600w"
+coverSrcset: "/images/merchminter-500.webp 500w, /images/merchminter.webp 600w"
 seo:
   title: "MerchMinter (Saas platforma) - Unlike Studios"
   description: "MerchMinter je (token-backed) SaaS platforma (podprta z lastno kriptovaluto $MRCHR), ki uporabnikom omogoča, da svojo lastno oblačila naredijo in prodajajo na Amazonu v različnih državah – brez skrbi za proizvodnjo, izpolnitev naročil ali logistiko."
-  ogImage: "/images/6adc6c700f63c1ef2d4a13c2_merchminter.webp"
-webflowPageId: "6adc66891a4cb3e6f6bef101"
+  ogImage: "/images/merchminter.webp"
 sections:
   - title: "CILJI STRANKE"
     body: |

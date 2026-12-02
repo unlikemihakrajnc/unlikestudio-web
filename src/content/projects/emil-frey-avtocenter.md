@@ -7,14 +7,13 @@ services:
 order: 5
 featured: true
 featuredOrder: 3
-cover: "/images/6adc6c70c32f9cb2363d0a92_emil%20frey.webp"
+cover: "/images/emil-frey.webp"
 coverAlt: "EMIL FREY AVTOCENTER – Unlike Studios"
-coverSrcset: "/images/6adc6c70c32f9cb2363d0a92_emil%20frey-p-500.webp 500w, /images/6adc6c70c32f9cb2363d0a92_emil%20frey-p-800.webp 800w, /images/6adc6c70c32f9cb2363d0a92_emil%20frey-p-1080.webp 1080w, /images/6adc6c70c32f9cb2363d0a92_emil%20frey-p-1600.webp 1600w, /images/6adc6c70c32f9cb2363d0a92_emil%20frey-p-2000.webp 2000w, /images/6adc6c70c32f9cb2363d0a92_emil%20frey-p-2600.webp 2600w, /images/6adc6c70c32f9cb2363d0a92_emil%20frey.webp 3200w"
+coverSrcset: "/images/emil-frey-500.webp 500w, /images/emil-frey-800.webp 800w, /images/emil-frey-1080.webp 1080w, /images/emil-frey-1600.webp 1600w, /images/emil-frey-2000.webp 2000w, /images/emil-frey-2600.webp 2600w, /images/emil-frey.webp 3200w"
 seo:
   title: "EMIL FREY AVTOCENTER - Unlike Studios"
   description: "Emil Frey Avtocenter je največji ponudnik vozil v Sloveniji, ki pod eno streho združuje prodajo in servisiranje širokega nabora priznanih avtomobilskih znamk."
-  ogImage: "/images/6adc6c70c32f9cb2363d0a92_emil%20frey.webp"
-webflowPageId: "6adc66825b98fe756f72ee12"
+  ogImage: "/images/emil-frey.webp"
 sections:
   - title: "CILJI STRANKE"
     body: |

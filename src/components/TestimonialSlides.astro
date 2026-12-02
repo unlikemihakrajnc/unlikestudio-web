@@ -1,27 +1,15 @@
 ---
 /**
- * Slides of the "Kaj pravijo naše stranke" slider. Goes inside the page's .w-slider-mask
- * (each page keeps its own slider wrapper because Webflow interaction ids are per page).
+ * Slides of the "Kaj pravijo naše stranke" slider. Goes inside the page's .ui-slider-mask;
+ * the slider itself (arrows, swipe, keyboard) is public/site/site.js → initSliders().
  * Data: src/data/testimonials.ts
  */
 import { testimonials } from '../data/testimonials';
 ---
 
 {testimonials.map((t) => (
-  <div class="single-slider-box w-slide">
+  <div class="single-slider-box ui-slide" role="group" aria-roledescription="slide">
     <div class="inner-slider-wrapper">
-      <div class="slider-left-box hide">
-        <div class="slider-image-box">
-          <img
-            src={t.image.src}
-            loading="lazy"
-            sizes={t.image.sizes}
-            srcset={t.image.srcset}
-            alt={t.image.alt ?? ''}
-            class="slider-image"
-          />
-        </div>
-      </div>
       <div class="slider-right-box">
         <div class="slide-description-box">
           {t.headline && (

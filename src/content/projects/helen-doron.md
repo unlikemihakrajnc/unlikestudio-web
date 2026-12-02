@@ -6,14 +6,13 @@ services:
   - "Video vsebina kratkega formata"
 order: 7
 featured: false
-cover: "/images/6ab55f4a970f5a4d5bab3017_helen-doron-cover.webp"
+cover: "/images/helen-doron-cover.webp"
 coverAlt: "Helen Doron – Unlike Studios"
-coverSrcset: "/images/6ab55f4a970f5a4d5bab3017_helen-doron-cover-p-500.webp 500w, /images/6ab55f4a970f5a4d5bab3017_helen-doron-cover-p-800.webp 800w, /images/6ab55f4a970f5a4d5bab3017_helen-doron-cover.webp 1080w"
+coverSrcset: "/images/helen-doron-cover-500.webp 500w, /images/helen-doron-cover-800.webp 800w, /images/helen-doron-cover.webp 1080w"
 seo:
   title: "Helen Doron - Unlike Studios"
   description: "Helen Doron je mednarodna izobraževalna franšiza, specializirana za poučevanje angleščine otrok, starih od 3 mesecev do 19 let."
-  ogImage: "/images/6ab55f4a970f5a4d5bab3017_helen-doron-cover.webp"
-webflowPageId: "6adc66827953cf4b3fc69485"
+  ogImage: "/images/helen-doron-cover.webp"
 sections:
   - title: "CILJI STRANKE"
     body: |

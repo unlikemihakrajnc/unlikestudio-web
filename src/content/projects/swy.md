@@ -6,14 +6,13 @@ services:
   - "Video produkcija"
 order: 14
 featured: false
-cover: "/images/6adc6c7082bc4b674a2308e1_swy.webp"
+cover: "/images/swy.webp"
 coverAlt: "Swy – Unlike Studios"
-coverSrcset: "/images/6adc6c7082bc4b674a2308e1_swy-p-500.webp 500w, /images/6adc6c7082bc4b674a2308e1_swy.webp 600w"
+coverSrcset: "/images/swy-500.webp 500w, /images/swy.webp 600w"
 seo:
   title: "Swy - Unlike Studios"
   description: "SWY je slovenska blagovna znamka športnih oblačil, specializirana za udobna in funkcionalna oblačila za aktivno preživljanje prostega časa."
-  ogImage: "/images/6adc6c7082bc4b674a2308e1_swy.webp"
-webflowPageId: "6adc6688df0e5d135dc9138e"
+  ogImage: "/images/swy.webp"
 sections:
   - title: "CILJI STRANKE"
     body: |

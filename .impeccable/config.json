@@ -7,7 +7,19 @@
         "rule": "overused-font",
         "value": "geist",
         "createdAt": "2026-11-28T13:22:24.426Z",
-        "reason": "DESIGN.md: Geist is one of the site's sanctioned faces from the original Webflow site (1:1 migration, No-New-Faces rule)"
+        "reason": "DESIGN.md: Geist is one of the site's sanctioned faces (No-New-Faces rule)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-02T08:43:37.406Z",
+        "reason": "DESIGN.md: Arial is the documented fallback face; rule carried unchanged from the original stylesheet"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "futura",
+        "createdAt": "2026-12-02T08:43:37.514Z",
+        "reason": "DESIGN.md Typography: team names use Futura (documented); rule carried unchanged from the original stylesheet"
       }
     ]
   }

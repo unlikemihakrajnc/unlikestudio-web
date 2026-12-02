@@ -112,8 +112,7 @@ components:
 
 # Design System: Unlike Studios
 
-> This file describes the design **as migrated 1:1 from Webflow**. The source of truth for every
-> value is the original stylesheet `public/webflow/css/unlikestudios-a9758c.webflow.shared.a60c02d4e.css`
+> The source of truth for every value is the site stylesheet `src/styles/site.css`
 > (CSS variables on `:root`: `--primary-color`, `--black-color`, `--bg-color` …). New work reuses its
 > classes; it never restyles them. How to add content: [AGENTS.md](AGENTS.md).
 
@@ -164,7 +163,7 @@ A two-mood palette: Ink Black and Paper Grey grounds, one hot orange accent, gre
 **Display Font:** Futura Condensed ExtraBold (self-hosted, `Futura Condensed`, weight 700; fallback Arial)
 **Body Font:** Quicksand variable 300–700 (self-hosted; fallback Arial) for labels, nav, buttons, descriptions
 **Secondary body:** Geist 300–700 (self-hosted from Google Fonts) for `body` default text and testimonials
-**Base heading face:** Anton (self-hosted) is the `h1–h6` default from the template, but nearly every heading class overrides it to Futura Condensed. **Team names** use `Futura` (regular .ttc).
+**Base heading face:** Anton (self-hosted) is the `h1–h6` default from the template, but nearly every heading class overrides it to Futura Condensed. **Team names** ask for `Futura` (used only where the visitor has it installed; no file is loaded).
 
 **Character:** a shouting poster face against a soft, round, friendly sans. The contrast is the brand voice: bold claim, easy explanation.
 
@@ -179,13 +178,13 @@ A two-mood palette: Ink Black and Paper Grey grounds, one hot orange accent, gre
 ### Named Rules
 **The Uppercase Shout Rule.** Display, headline and eyebrow text is uppercase (by CSS or by content). Body text never is.
 
-**The No-New-Faces Rule.** Only Futura Condensed, Quicksand, Geist, Anton and Futura exist. No new font is loaded.
+**The No-New-Faces Rule.** Only Futura Condensed, Quicksand, Geist and Anton are loaded. No new font is added.
 
 ## Layout
 
-- **Container:** `.container` max 1390px, centred, 15px side padding. The navbar uses `.auto-container` (Webflow `w-container`).
+- **Container:** `.container` max 1390px, centred, 15px side padding. The navbar uses `.auto-container` (`ui-container`).
 - **Sections:** full-width `.section` bands, Paper Grey by default, `border-top: 1px solid #000`, vertical padding 5rem → 60px (≤991) → 50px (≤767) → 40px (≤479). Dark variants: `.bg-black`, `.inner-hero` (170px top for the fixed navbar → 160 / 150 / 140px), `.cta` (100px → 80 / 70 / 60px), `footer.section.footer`.
-- **Breakpoints (Webflow):** desktop >991px, tablet ≤991px, mobile landscape ≤767px, mobile ≤479px; one extra step ≥1280px for display sizes.
+- **Breakpoints:** desktop >991px, tablet ≤991px, mobile landscape ≤767px, mobile ≤479px; one extra step ≥1280px for display sizes.
 - **Grids:** project grid 3 columns, 3rem column gap, 40px row gap → 2 columns (16px / 30px) ≤991 → 1 column ≤479. Services grid 2 columns, 16px gap → 1 column ≤767. Project gallery 3 columns, 12px gap → 2 columns, 8px gap ≤767. Section headers are a two-sided row: eyebrow left, headline right-aligned (`.hero-inner-title-wrap`).
 - **Project page:** a vertical stack of content rows (`.project-bottom-flex-box`, 60px → 40 / 30 / 24px gap); each row is title left, content right (`.project-single-content-box`, wraps to a column on tablet).
 - **Navbar:** fixed to the top, transparent over dark heroes with a black bottom border; on scroll it fills and the logo swaps white → black. Project pages use the light variant (black logo, fills Paper Grey on scroll). Collapses to a full-height black menu at ≤991px.
@@ -195,7 +194,7 @@ A two-mood palette: Ink Black and Paper Grey grounds, one hot orange accent, gre
 
 ## Elevation & Depth
 
-Flat. Depth comes from the dark/light alternation and from overlap (the fixed navbar over the hero, the mascot cut out against the black hero). There are no card shadows in use; the only shadows in the stylesheet belong to Webflow defaults (lightbox, slider dots) and the template. Hover feedback is colour and scale, not lift.
+Flat. Depth comes from the dark/light alternation and from overlap (the fixed navbar over the hero, the mascot cut out against the black hero). There are no shadows in use. Hover feedback is colour and scale, not lift.
 
 ### Named Rules
 **The Flat Poster Rule.** No drop shadows, glows, blurs or gradients on new components. If something must stand out, make it orange or bigger.
@@ -215,9 +214,9 @@ Flat. Depth comes from the dark/light alternation and from overlap (the fixed na
 Tactile and loud: an orange pill whose label is a two-line mask.
 - **Shape:** full pill (120px), 1px border `#fff3`.
 - **Primary** (`.primary-button.primary-color`): Signal Orange ground, white uppercase Quicksand 600 1rem label, 1rem padding, a 24px icon box with the diagonal arrow (`Button Icon Image.svg`).
-- **Hover:** the label slides up 100px and its copy slides in from below; the arrow exits top-right while its copy enters from bottom-left (500 ms, outQuart). Webflow animates migrated buttons; buttons added later get the same motion from `public/site/motion.css`.
+- **Hover:** the label slides up 100px and its copy slides in from below; the arrow exits top-right while its copy enters from bottom-left (500 ms, outQuart), from `public/site/motion.css`; every `.primary-button`, `.secondary-button` and `.nav-button` gets it automatically.
 - **Nav button** (`.nav-button`, "Kontakt"): same pill, 18px × 24px padding, Paper Grey text.
-- Markup to copy: any `<a class="primary-button primary-color w-inline-block">` in `src/pages/project.astro` (hero). Remove its `data-w-id` and inline styles when reusing it.
+- Markup to copy: any `<a class="primary-button primary-color ui-inline-block">` in `src/pages/project.astro` (hero).
 
 ### Chips (service badges)
 - **Style:** Signal Orange ground, Paper Grey Quicksand text 1.125rem (0.875rem ≥1280px, 1rem on mobile), 1rem radius, 0.5rem × 0.75rem padding, wrapping row with 1rem gap.
@@ -227,10 +226,10 @@ Tactile and loud: an orange pill whose label is a two-line mask.
 - **Project card** (`ProjectCard.astro`): portrait image in a 3rem-radius frame (image scales to 1.05 on hover over 1 s), title below in Futura Condensed 2rem uppercase: white on the black home section, orange on /project.
 - **Service card** (`ServiceCards.astro`): Ink Black tile, min-height 30rem, centred Futura Condensed title and Quicksand description; on hover the tile turns Signal Orange and text turns black.
 - **Team card** (`TeamCards.astro`): portrait photo revealed by three orange columns collapsing (the "Image show effect"), first name and last name stacked in orange Futura 3rem (2rem mobile), position below.
-- **Testimonial slide** (`TestimonialSlides.astro`): centred Geist 1rem text, optional bold pull-quote line, author in uppercase black Quicksand, role in Graphite Text. Webflow slider with arrows and round dots.
+- **Testimonial slide** (`TestimonialSlides.astro`): centred Geist 1rem text, optional bold pull-quote line, author in uppercase black Quicksand, role in Graphite Text. Slider (`public/site/site.js`) with arrows, swipe and keyboard and round dots.
 
 ### Inputs / Fields
-None. Contact is by e-mail and phone links (`/contact`), no forms. Adding a form needs a form backend (Webflow forms no longer work after the migration).
+None. Contact is by e-mail and phone links (`/contact`), no forms. Adding a form needs a form backend (the site is static).
 
 ### Navigation
 - Logo left (white on dark pages, black on project pages, `max-height: 4rem` → 2.5rem on mobile), three pill links centre (Domov, O nas, Projekti), orange "Kontakt" pill right.
@@ -256,10 +255,10 @@ Odometer-style rolling numbers (`57+ projektov`, `videov`, `ogledov`) in Futura 
 - **Do** write headlines short and uppercase; let Quicksand body copy carry the explanation.
 - **Do** frame work images with the 3rem radius and real client imagery (video stills, photos); portrait covers for projects.
 - **Do** give new elements the house motion with `data-reveal` / `data-reveal-heading` (1000 ms outQuart) and check `prefers-reduced-motion`.
-- **Do** check every change at 1440, 991, 768 and 390px; the Webflow breakpoints are 991 / 767 / 479.
+- **Do** check every change at 1440, 991, 768 and 390px; the CSS breakpoints are 991 / 767 / 479.
 
 ### Don't:
-- **Don't** edit `public/webflow/**` or rename Webflow classes; the CSS and the animations depend on the exact markup.
+- **Don't** rename existing classes; the CSS and the motion in `public/site/` depend on the exact markup.
 - **Don't** add a second accent colour (the template's lime #dcff5f, pinks or blues) or gradients.
 - **Don't** add drop shadows, glassmorphism or blurred backgrounds; the system is flat.
 - **Don't** set body text in Futura Condensed or headlines in Quicksand.

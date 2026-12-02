@@ -38,7 +38,7 @@
     },
     "shadows": [],
     "motion": [
-      { "name": "ease-out-quart", "value": "cubic-bezier(0.165, 0.84, 0.44, 1)", "purpose": "Every Webflow interaction on the site." },
+      { "name": "ease-out-quart", "value": "cubic-bezier(0.165, 0.84, 0.44, 1)", "purpose": "Every interaction on the site." },
       { "name": "reveal", "value": "opacity 0→1, translateY 100px→0, 1000ms outQuart (delays 300/600ms)", "purpose": "Blocks entering the viewport (data-reveal)." },
       { "name": "heading-rise", "value": "skew 5°→0, translateY 100px→0, opacity 0→1, 1000ms outQuart", "purpose": "Headings entering (data-reveal-heading)." },
       { "name": "button-swap", "value": "label translateY ±100px, icon ±100%, 500ms outQuart", "purpose": "Button hover." },
@@ -116,12 +116,12 @@
       { "name": "The One Orange Rule", "body": "Orange is the only chromatic colour on any screen; template lime, pink and blue are never introduced.", "section": "colors" },
       { "name": "The Two Grounds Rule", "body": "A section is Ink Black or Paper Grey. Orange is for type, buttons, badges and hover, never a full-section ground.", "section": "colors" },
       { "name": "The Uppercase Shout Rule", "body": "Display, headline and eyebrow text is uppercase; body text never is.", "section": "typography" },
-      { "name": "The No-New-Faces Rule", "body": "Only Futura Condensed, Quicksand, Geist, Anton and Futura are used.", "section": "typography" },
+      { "name": "The No-New-Faces Rule", "body": "Only Futura Condensed, Quicksand, Geist and Anton are loaded.", "section": "typography" },
       { "name": "The Hard Seam Rule", "body": "Every section begins with a 1px black top border; bands butt together.", "section": "elevation" },
       { "name": "The Flat Poster Rule", "body": "No shadows, glows, blurs or gradients; make it orange or bigger instead.", "section": "elevation" }
     ],
     "dos": [
-      "Do build new sections from the existing Webflow classes (section > container, .section-title + .secondary-title, .primary-button.primary-color, .project-grid, .service-grid).",
+      "Do build new sections from the existing classes in src/styles/site.css (section > container, .section-title + .secondary-title, .primary-button.primary-color, .project-grid, .service-grid).",
       "Do keep every section a full-width band with the 1px black top border.",
       "Do use Signal Orange for the one thing to look at.",
       "Do write headlines short and uppercase; let body copy explain.",
@@ -130,7 +130,7 @@
       "Do check changes at 1440, 991, 768 and 390px."
     ],
     "donts": [
-      "Don't edit public/webflow/** or rename Webflow classes.",
+      "Don't rename existing classes; markup, CSS and site.js depend on them.",
       "Don't add a second accent colour or gradients.",
       "Don't add drop shadows, glassmorphism or blurred backgrounds.",
       "Don't set body text in Futura Condensed or headlines in Quicksand.",

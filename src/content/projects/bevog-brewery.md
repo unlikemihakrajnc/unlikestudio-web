@@ -6,14 +6,13 @@ services:
   - "Video vsebina kratkega formata"
 order: 9
 featured: false
-cover: "/images/6adc6c7099ce75507466e9c6_bevog.webp"
+cover: "/images/bevog.webp"
 coverAlt: "Bevog Brewery – Unlike Studios"
-coverSrcset: "/images/6adc6c7099ce75507466e9c6_bevog-p-500.webp 500w, /images/6adc6c7099ce75507466e9c6_bevog.webp 600w"
+coverSrcset: "/images/bevog-500.webp 500w, /images/bevog.webp 600w"
 seo:
   title: "Bevog Brewery - Unlike Studios"
   description: "Bevog Brewery je priznana butična pivovarna iz Avstrije, znana po svojih inovativnih kraft pivih, prepoznavni vizualni podobi in močni povezavi z umetnostjo in kreativnostjo."
-  ogImage: "/images/6adc6c7099ce75507466e9c6_bevog.webp"
-webflowPageId: "6adc66848c37f584417909d5"
+  ogImage: "/images/bevog.webp"
 sections:
   - title: "CILJI STRANKE"
     body: |

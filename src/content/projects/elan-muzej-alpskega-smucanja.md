@@ -6,14 +6,13 @@ services:
   - "Video vsebina kratkega formata"
 order: 10
 featured: false
-cover: "/images/6adc6c709d3fffc9ce517280_elan.webp"
+cover: "/images/elan.webp"
 coverAlt: "Elan (Muzej alpskega smučanja) – Unlike Studios"
-coverSrcset: "/images/6adc6c709d3fffc9ce517280_elan-p-500.webp 500w, /images/6adc6c709d3fffc9ce517280_elan.webp 600w"
+coverSrcset: "/images/elan-500.webp 500w, /images/elan.webp 600w"
 seo:
   title: "Elan (Muzej alpskega smučanja) - Unlike Studios"
   description: "Elan je slovensko podjetje, znano po vrhunski proizvodnji smuči, športne in navtične opreme. Uveljavljeno je po inovacijah in ročni izdelavi v Begunjah na Gorenjskem."
-  ogImage: "/images/6adc6c709d3fffc9ce517280_elan.webp"
-webflowPageId: "6adc66854388cf85e8a0afe8"
+  ogImage: "/images/elan.webp"
 sections:
   - title: "CILJI STRANKE"
     body: |

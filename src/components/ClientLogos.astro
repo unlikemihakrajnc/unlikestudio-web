@@ -1,7 +1,7 @@
 ---
 /**
- * Endless client-logo strip (home). Renders 4 copies of the strip; Webflow's "Sponsor Logo Moving"
- * interaction (data-w-id on the first copy) slides each copy -100% over 40 s.
+ * Endless client-logo strip (home). Renders 4 copies of the strip; each copy slides -100% over 40 s
+ * (CSS animation in public/site/motion.css), so the row loops without a seam.
  * Data: src/data/clients.ts. Logos render at most 10rem (160px) wide, so `sizes` is fixed to 160px.
  */
 import { clients } from '../data/clients';
@@ -18,7 +18,7 @@ const strips = Array.from({ length: COPIES }, (_, i) =>
 
 <div class="main-sponsor-image-wrapper">
   {strips.map((logos, i) => (
-    <div data-w-id={i === 0 ? '54d1d5ac-8df5-b02a-1112-cd5293108610' : undefined} class="sponsor-image-wrap">
+    <div class="sponsor-image-wrap" aria-hidden={i > 0 ? 'true' : undefined}>
       {logos.map((l) => (
         <div class="sponsor-image-block">
           <img

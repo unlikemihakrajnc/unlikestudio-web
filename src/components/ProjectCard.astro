@@ -1,6 +1,6 @@
 ---
 /**
- * Project card (cover image + title), markup 1:1 with Webflow.
+ * Project card (cover image + title).
  *  - variant "grid": /project page (orange title, .project-item wrapper)
  *  - variant "home": "Naši projekti" on the home page (white title, plain wrapper)
  */
@@ -18,7 +18,7 @@ const d = project.data;
 const href = `/projekti/${project.id}`;
 const title = d.cardTitle ?? d.title;
 const alt = d.coverAlt ?? `${d.title} – Unlike Studios`;
-// Same responsive-image hints Webflow generated: fixed 479px column on /project, intrinsic width on home.
+// Responsive-image hints: fixed 479px column on /project, intrinsic width on home.
 const maxW = d.coverSrcset ? Math.max(...d.coverSrcset.split(',').map((s) => parseInt(s.trim().split(' ')[1], 10))) : 0;
 const sizes = d.coverSizes ?? (variant === 'grid' ? '(max-width: 479px) 100vw, 479px' : `(max-width: ${maxW}px) 100vw, ${maxW}px`);
 // Prefer the small WebP variants from scripts/optimize-images.mjs (card is at most ~440px wide).
@@ -30,7 +30,7 @@ const imgSizes = opt ? '(max-width: 479px) 100vw, (max-width: 991px) 50vw, 440px
 
 <div class={variant === 'grid' ? 'project-item' : undefined}>
   <div class="project-card">
-    <a aria-label={title} href={href} class="project-card-image-box w-inline-block">
+    <a aria-label={title} href={href} class="project-card-image-box ui-inline-block">
       <img
         src={imgSrc}
         loading={eager ? 'eager' : 'lazy'}
@@ -42,7 +42,7 @@ const imgSizes = opt ? '(max-width: 479px) 100vw, (max-width: 991px) 50vw, 440px
       />
     </a>
     <div class="project-card-content-box">
-      <a aria-label={title} href={href} class="project-card-title-box w-inline-block">
+      <a aria-label={title} href={href} class="project-card-title-box ui-inline-block">
         <h6 aria-level={variant === 'grid' ? 2 : 3} class={variant === 'grid' ? 'small-title capitalize orange' : 'small-title capitalize'}>
           {title}
         </h6>

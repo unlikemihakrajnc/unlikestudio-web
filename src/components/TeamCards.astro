@@ -15,11 +15,11 @@ import { team } from '../data/team';
           alt={m.photo.alt ?? ''}
           class={m.photo.extraClass ? `team-card-image ${m.photo.extraClass}` : 'team-card-image'}
         />
-        <div data-w-id={m.revealId} style="display:flex" class="image-show-style">
+        <div data-curtain class="image-show-style">
           {[0, 1, 2].map(() => (
             <div class="bg-column-mask">
-              <div style="width:100%" class="bg-color-column" />
-              <div style="width:100%" class="primary-color-column" />
+              <div class="bg-color-column" />
+              <div class="primary-color-column" />
             </div>
           ))}
         </div>

@@ -1,9 +1,11 @@
 ---
 /**
- * Site navbar — two Webflow symbol variants, markup kept 1:1 (data-w-id drives the Webflow interactions).
- *  - variant "main":    transparent bar over dark heroes, white logo swaps to black on scroll (home, o nas, projekti, kontakt)
- *  - variant "project": light bar with black logo (project detail pages)
- * Current-page link state (w--current / aria-current) is computed from the URL.
+ * Site navbar, two variants:
+ *  - "main":    transparent bar over dark heroes; on scroll it fills Paper Grey, the white logo and
+ *               hamburger swap to black (home, o nas, projekti, kontakt)
+ *  - "project": light bar with black logo, fills on scroll (project detail pages)
+ * Behaviour (scroll colours, mobile menu, scroll lock) lives in public/site/site.js → initNav().
+ * Current-page link state (is-current / aria-current) is computed from the URL.
  */
 interface Props {
   variant?: 'main' | 'project';
@@ -12,376 +14,111 @@ const { variant = 'main' } = Astro.props;
 import { pagePath } from '../utils/path';
 const path = pagePath(Astro.url);
 const isCur = (href: string) => href === path;
-const cls = (c: string, href: string) => (isCur(href) ? c + ' w--current' : c);
+const cls = (c: string, href: string) => (isCur(href) ? c + ' is-current' : c);
 const cur = (href: string) => (isCur(href) ? 'page' : undefined);
+const main = variant === 'main';
+const linkCls = main ? 'nav-link ui-nav-link' : 'nav-link gray-color ui-nav-link';
+const links = main
+  ? [
+      { href: '/', label: 'domov' },
+      { href: '/about', label: 'O NAS' },
+      { href: '/project', label: 'projekti' },
+    ]
+  : [
+      { href: '/', label: 'Domov' },
+      { href: '/about', label: 'o Nas' },
+      { href: '/project', label: 'Projekti' },
+    ];
 ---
 
-{variant === 'main' ? (
-  <div
-    data-w-id="5e93e465-dd03-4cc4-dad4-f4c201dc2c85"
-    data-animation="default"
-    data-collapse="medium"
-    data-duration="400"
-    data-easing="ease"
-    data-easing2="ease"
-    role="banner"
-    class="navbar w-nav"
-  >
-    <div class="auto-container w-container">
-      <div class="navbar-content">
-        <a href="/" class={cls('navbar-logo-link w-nav-brand', '/')} aria-current={cur('/')} aria-label="Unlike Studios – domov">
+<div role="banner" class="navbar ui-nav" data-nav={variant}>
+  <div class="auto-container ui-container">
+    <div class="navbar-content">
+      <a href="/" class={cls('navbar-logo-link ui-nav-brand', '/')} aria-current={cur('/')} aria-label="Unlike Studios – domov">
+        {main ? (
+          <>
+            <img
+              sizes="(max-width: 479px) 130px, 210px"
+              alt=""
+              src="/images/unlike-logo-studios-white.webp"
+              loading="eager"
+              srcset="/images/unlike-logo-studios-white-500.webp 500w, /images/unlike-logo-studios-white-800.webp 800w, /images/unlike-logo-studios-white-1080.webp 1080w, /images/unlike-logo-studios-white-1600.webp 1600w, /images/unlike-logo-studios-white.webp 2448w"
+              class="navbar-logo-image light"
+            />
+            <img
+              sizes="(max-width: 479px) 130px, 210px"
+              alt=""
+              src="/images/unlike-logo-studios-black.webp"
+              loading="eager"
+              srcset="/images/unlike-logo-studios-black-500.webp 500w, /images/unlike-logo-studios-black-800.webp 800w, /images/unlike-logo-studios-black-1080.webp 1080w, /images/unlike-logo-studios-black.webp 2448w"
+              class="navbar-logo-image dark"
+            />
+          </>
+        ) : (
           <img
-            data-w-id="5e93e465-dd03-4cc4-dad4-f4c201dc2c89"
             sizes="(max-width: 479px) 130px, 210px"
+            srcset="/images/unlike-logo-studios-black-500.webp 500w, /images/unlike-logo-studios-black-800.webp 800w, /images/unlike-logo-studios-black-1080.webp 1080w, /images/unlike-logo-studios-black.webp 2448w"
             alt=""
-            src="/images/68cbacea43829211fbbec3dd_UNLIKE%20LOGO%20studios%20WHITE.webp"
+            src="/images/unlike-logo-studios-black.webp"
             loading="eager"
-            srcset="/images/68cbacea43829211fbbec3dd_UNLIKE%20LOGO%20studios%20WHITE-p-500.webp 500w, /images/68cbacea43829211fbbec3dd_UNLIKE%20LOGO%20studios%20WHITE-p-800.webp 800w, /images/68cbacea43829211fbbec3dd_UNLIKE%20LOGO%20studios%20WHITE-p-1080.webp 1080w, /images/68cbacea43829211fbbec3dd_UNLIKE%20LOGO%20studios%20WHITE-p-1600.webp 1600w, /images/68cbacea43829211fbbec3dd_UNLIKE%20LOGO%20studios%20WHITE.webp 2448w"
             class="navbar-logo-image"
           />
-          <img
-            data-w-id="3dff4e19-52da-e552-08c4-98d370ac5ed9"
-            sizes="(max-width: 479px) 130px, 210px"
-            alt=""
-            src="/images/68cbacea364fdb1ef6d95fb6_UNLIKE%20LOGO%20studios%20BLACK.webp"
-            loading="eager"
-            srcset="/images/68cbacea364fdb1ef6d95fb6_UNLIKE%20LOGO%20studios%20BLACK-p-500.webp 500w, /images/68cbacea364fdb1ef6d95fb6_UNLIKE%20LOGO%20studios%20BLACK-p-800.webp 800w, /images/68cbacea364fdb1ef6d95fb6_UNLIKE%20LOGO%20studios%20BLACK-p-1080.webp 1080w, /images/68cbacea364fdb1ef6d95fb6_UNLIKE%20LOGO%20studios%20BLACK.webp 2448w"
-            class="navbar-logo-image dark"
-          />
-        </a>
-        <nav role="navigation" data-w-id="5e93e465-dd03-4cc4-dad4-f4c201dc2c8a" class="nave-menu w-nav-menu">
-          <div class="nav-menu-content">
-            <a href="/" class={cls('nav-link w-nav-link', '/')} aria-current={cur('/')}>
-              domov
+        )}
+      </a>
+      <nav id={`nav-menu-${variant}`} class="nave-menu ui-nav-menu" aria-label="Glavni meni">
+        <div class="nav-menu-content">
+          {links.map((l) => (
+            <a href={l.href} class={cls(linkCls, l.href)} aria-current={cur(l.href)}>
+              {l.label}
             </a>
-            <a href="/about" class={cls('nav-link w-nav-link', '/about')} aria-current={cur('/about')}>
-              O NAS
-            </a>
-            <a href="/project" class={cls('nav-link w-nav-link', '/project')} aria-current={cur('/project')}>
-              projekti
-            </a>
-            <div class="primary-button-wrapper-two mobile">
-              <a
-                href="/contact"
-                data-w-id="5e93e465-dd03-4cc4-dad4-f4c201dc2cd2"
-                class={cls('nav-button w-inline-block', '/contact')}
-                aria-current={cur('/contact')}
-              >
-                <div class="nav-button-content">
-                  <div class="primary-button-text-wrap">
-                    <div class="primary-button-text">Kontakt</div>
-                    <div class="primary-button-hover-text">Kontakt</div>
-                  </div>
-                </div>
-              </a>
-            </div>
-          </div>
-        </nav>
-        <div class="navbar-right-content">
-          <div class="primary-button-wrapper-two desktop">
-            <div class="nav-right-btn-wrap">
-              <a
-                href="/contact"
-                data-w-id="5e93e465-dd03-4cc4-dad4-f4c201dc2ce0"
-                class={cls('nav-button desktop w-inline-block', '/contact')}
-                aria-current={cur('/contact')}
-              >
-                <div class="nav-button-content">
-                  <div class="primary-button-text-wrap">
-                    <div class="primary-button-text">Kontakt</div>
-                    <div class="primary-button-hover-text">Kontakt</div>
-                  </div>
-                </div>
-              </a>
-            </div>
-            <div class="menu-button w-nav-button">
-              <div class="menu-button-wrap">
-                <div class="nav-hamburger-button">
-                  <img
-                    data-w-id="5e93e465-dd03-4cc4-dad4-f4c201dc2cee"
-                    loading="lazy"
-                    alt=""
-                    src="/images/68c991d46bc0c4704d1d42cb_menu-line-horizontal.svg"
-                    class="nav-hamburger-icon"
-                  />
-                  <img
-                    data-w-id="4109c81c-5bb0-bef3-7939-265abd548440"
-                    loading="lazy"
-                    alt=""
-                    src="/images/68f76e76521403927c673a19_68c991d46bc0c4704d1d42cb_menu-line-horizontal.svg"
-                    class="nav-hamburger-icon"
-                  />
-                  <img loading="lazy" src="/images/68c991d46bc0c4704d1d42f0_close-black.svg" alt="" class="nav-close-icon black-x" />
-                  <img loading="lazy" src="/images/68c991d46bc0c4704d1d4326_x-close.svg" alt="" class="nav-close-icon white-x" />
+          ))}
+          <div class="primary-button-wrapper-two mobile">
+            <a href="/contact" class={cls('nav-button ui-inline-block', '/contact')} aria-current={cur('/contact')}>
+              <div class="nav-button-content">
+                <div class="primary-button-text-wrap">
+                  <div class="primary-button-text">Kontakt</div>
+                  <div class="primary-button-hover-text">Kontakt</div>
                 </div>
               </div>
-            </div>
+            </a>
           </div>
         </div>
-      </div>
-    </div>
-    <div class="hide w-embed w-script">
-      <script is:inline>
-        /**
-         * Body Scroll Lock & Current Link Styling Script for Webflow Navigation Menu
-         *
-         * This script:
-         * 1. Monitors the Webflow navigation menu button and disables/enables body scroll
-         *    based on the presence of the 'w--open' class
-         * 2. Applies black background with white text to current nav links when the
-         *    nav menu has a specific background color
-         *
-         * Usage: Add this script to your Webflow project in the "Before </body> tag"
-         * custom code section in Project Settings > Custom Code
-         */
-        (function () {
-          /**
-           * Gets the Webflow nav menu element from the DOM
-           * @returns {HTMLElement|null} The nav menu element or null if not found
-           */
-          function getNavMenu() {
-            return document.querySelector('.w-nav-menu');
-          }
-
-          /**
-           * Checks if an element has a specific background color
-           * @param {HTMLElement} element - The element to check
-           * @param {string} targetColor - The RGB color to match (e.g., 'rgb(243, 243, 242)')
-           * @returns {boolean} True if the background color matches
-           */
-          function hasBackgroundColor(element, targetColor) {
-            if (!element) return false;
-            const bgColor = window.getComputedStyle(element).backgroundColor;
-            // Normalize both colors for comparison (remove spaces)
-            const normalizedBgColor = bgColor.replace(/\s/g, '');
-            const normalizedTargetColor = targetColor.replace(/\s/g, '');
-            return normalizedBgColor === normalizedTargetColor;
-          }
-
-          /**
-           * Applies black background with white text to current nav links
-           * and handles close icon visibility based on nav menu background color
-           */
-          function toggleCloseIcons() {
-            const navMenu = getNavMenu();
-            const menuButton = getMenuButton();
-            const whiteCloseIcon = document.querySelector('.nav-close-icon.white-x');
-            const blackCloseIcon = document.querySelector('.nav-close-icon.black-x');
-
-            if (!navMenu || !menuButton) return;
-
-            // Detect if menu is open
-            const isOpen = menuButton.classList.contains('w--open');
-
-            // Hide icons completely if nav is closed
-            if (!isOpen) {
-              whiteCloseIcon?.classList.add('hide');
-              blackCloseIcon?.classList.add('hide');
-              return;
-            }
-
-            // Menu is open → check background and show proper X
-            const navBg = window.getComputedStyle(navMenu).backgroundColor;
-            const isLight = navBg.includes('243, 243, 242'); // your light color
-            const isDark = navBg.includes('13, 12, 14'); // your dark color
-
-            if (isLight) {
-              // Light bg → show black X
-              whiteCloseIcon?.classList.add('hide');
-              blackCloseIcon?.classList.remove('hide');
-            } else if (isDark) {
-              // Dark bg → show white X
-              blackCloseIcon?.classList.add('hide');
-              whiteCloseIcon?.classList.remove('hide');
-            }
-          }
-
-          /**
-           * Gets the Webflow menu button element from the DOM
-           * @returns {HTMLElement|null} The menu button element or null if not found
-           */
-          function getMenuButton() {
-            return document.querySelector('.menu-button.w-nav-button');
-          }
-
-          /**
-           * Disables body scroll by preventing default scroll behavior
-           */
-          function disableBodyScroll() {
-            document.body.style.overflow = 'hidden';
-          }
-
-          /**
-           * Enables body scroll by restoring default scroll behavior
-           */
-          function enableBodyScroll() {
-            document.body.style.overflow = '';
-          }
-
-          /**
-           * Checks the current state of the menu button and disables/enables scroll
-           * @param {HTMLElement} menuButton - The menu button element to check
-           */
-          function checkMenuState(menuButton) {
-            if (menuButton.classList.contains('w--open')) {
-              disableBodyScroll();
-            } else {
-              enableBodyScroll();
-            }
-          }
-
-          /**
-           * Initializes the scroll lock functionality for Webflow
-           * Sets up MutationObserver to watch for class changes on the menu button
-           */
-          function init() {
-            const menuButton = getMenuButton();
-
-            if (!menuButton) {
-              console.warn('Webflow menu button not found. Make sure you have a Navbar component with the default classes.');
-              return;
-            }
-
-            /**
-             * Callback for MutationObserver
-             * Triggers when the menu button's class attribute changes (Webflow interaction)
-             * @param {MutationRecord[]} mutations - Array of mutation records
-             */
-            const handleMutation = function (mutations) {
-              mutations.forEach(function (mutation) {
-                if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                  checkMenuState(menuButton);
-                }
-              });
-            };
-
-            // Create MutationObserver to watch for Webflow's class changes
-            const observer = new MutationObserver(handleMutation);
-
-            // Start observing the menu button for class attribute changes
-            observer.observe(menuButton, {
-              attributes: true,
-              attributeFilter: ['class'],
-            });
-
-            // Check initial state on page load
-            checkMenuState(menuButton);
-
-            // Apply current nav link styles (the function was never defined in the original Webflow code)
-            if (typeof styleCurrentNavLinks === 'function') styleCurrentNavLinks();
-
-            /**
-             * Cleanup function to disconnect observer and enable scroll on page unload
-             */
-            window.addEventListener('beforeunload', function () {
-              observer.disconnect();
-              enableBodyScroll();
-            });
-          }
-
-          // Initialize when DOM is ready (Webflow compatible)
-          if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', init);
-          } else {
-            // DOM already loaded, run init immediately
-            init();
-          }
-        })();
-      </script>
-      <style is:inline>
-        /* Hide element */
-        .hide {
-          display: none !important;
-          opacity: 0 !important;
-        }
-
-        /* Show element */
-        .show {
-          display: block !important;
-          opacity: 1 !important;
-        }
-        @media screen and (max-width: 991px) {
-          .nav-link.w--current {
-            background-color: white !important;
-          }
-        }
-      </style>
-    </div>
-  </div>
-) : (
-  <div
-    data-w-id="5843009e-bd2a-a5ae-01a2-2893d59fd3a4"
-    data-animation="default"
-    data-collapse="medium"
-    data-duration="400"
-    data-easing="ease"
-    data-easing2="ease"
-    role="banner"
-    class="navbar w-nav"
-  >
-    <div class="auto-container w-container">
-      <div class="navbar-content">
-        <a href="/" class={cls('navbar-logo-link w-nav-brand', '/')} aria-current={cur('/')} aria-label="Unlike Studios – domov">
-          <img
-            sizes="(max-width: 479px) 130px, 210px"
-            srcset="/images/68cbacea364fdb1ef6d95fb6_UNLIKE%20LOGO%20studios%20BLACK-p-500.webp 500w, /images/68cbacea364fdb1ef6d95fb6_UNLIKE%20LOGO%20studios%20BLACK-p-800.webp 800w, /images/68cbacea364fdb1ef6d95fb6_UNLIKE%20LOGO%20studios%20BLACK-p-1080.webp 1080w, /images/68cbacea364fdb1ef6d95fb6_UNLIKE%20LOGO%20studios%20BLACK.webp 2448w"
-            alt=""
-            src="/images/68cbacea364fdb1ef6d95fb6_UNLIKE%20LOGO%20studios%20BLACK.webp"
-            loading="eager"
-            class="navbar-logo-image"
-          />
-        </a>
-        <nav role="navigation" class="nave-menu w-nav-menu">
-          <div class="nav-menu-content">
-            <a href="/" class={cls('nav-link gray-color w-nav-link', '/')} aria-current={cur('/')}>
-              Domov
-            </a>
-            <a href="/about" class={cls('nav-link gray-color w-nav-link', '/about')} aria-current={cur('/about')}>
-              o Nas
-            </a>
-            <a href="/project" class={cls('nav-link gray-color w-nav-link', '/project')} aria-current={cur('/project')}>
-              Projekti
-            </a>
-            <div class="primary-button-wrapper-two mobile">
-              <a
-                href="/contact"
-                data-w-id="5843009e-bd2a-a5ae-01a2-2893d59fd3f1"
-                class={cls('nav-button w-inline-block', '/contact')}
-                aria-current={cur('/contact')}
-              >
-                <div class="nav-button-content">
-                  <div class="primary-button-text-wrap">
-                    <div class="primary-button-text">Kontakt</div>
-                    <div class="primary-button-hover-text">Kontakt</div>
-                  </div>
+      </nav>
+      <div class="navbar-right-content">
+        <div class="primary-button-wrapper-two desktop">
+          <div class="nav-right-btn-wrap">
+            <a href="/contact" class={cls('nav-button desktop ui-inline-block', '/contact')} aria-current={cur('/contact')}>
+              <div class="nav-button-content">
+                <div class="primary-button-text-wrap">
+                  <div class="primary-button-text">Kontakt</div>
+                  <div class="primary-button-hover-text">Kontakt</div>
                 </div>
-              </a>
-            </div>
+              </div>
+            </a>
           </div>
-        </nav>
-        <div class="navbar-right-content">
-          <div class="primary-button-wrapper-two desktop">
-            <div class="nav-right-btn-wrap">
-              <a
-                href="/contact"
-                data-w-id="5843009e-bd2a-a5ae-01a2-2893d59fd3ff"
-                class={cls('nav-button desktop w-inline-block', '/contact')}
-                aria-current={cur('/contact')}
-              >
-                <div class="nav-button-content">
-                  <div class="primary-button-text-wrap">
-                    <div class="primary-button-text">Kontakt</div>
-                    <div class="primary-button-hover-text">Kontakt</div>
-                  </div>
-                </div>
-              </a>
-            </div>
-            <div class="menu-button w-nav-button">
-              <div class="menu-button-wrap">
-                <div class="nav-hamburger-button">
-                  <img loading="lazy" src="/images/68c991d46bc0c4704d1d42ef_black-Hamburger%20icon.svg" alt="" class="nav-hamburger-icon" />
-                  <img loading="lazy" src="/images/68c991d46bc0c4704d1d42f0_close-black.svg" alt="" class="nav-close-icon" />
-                </div>
+          <div
+            class="menu-button ui-nav-button"
+            role="button"
+            tabindex="0"
+            aria-label="Odpri meni"
+            aria-controls={`nav-menu-${variant}`}
+            aria-expanded="false"
+          >
+            <div class="menu-button-wrap">
+              <div class="nav-hamburger-button">
+                {main ? (
+                  <>
+                    <img loading="lazy" alt="" src="/images/menu-line-horizontal.svg" class="nav-hamburger-icon light" />
+                    <img loading="lazy" alt="" src="/images/menu-line-horizontal-2.svg" class="nav-hamburger-icon dark" />
+                    <img loading="lazy" src="/images/close-black.svg" alt="" class="nav-close-icon black-x" />
+                    <img loading="lazy" src="/images/x-close.svg" alt="" class="nav-close-icon white-x" />
+                  </>
+                ) : (
+                  <>
+                    <img loading="lazy" src="/images/black-hamburger-icon.svg" alt="" class="nav-hamburger-icon" />
+                    <img loading="lazy" src="/images/close-black.svg" alt="" class="nav-close-icon" />
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -389,4 +126,4 @@ const cur = (href: string) => (isCur(href) ? 'page' : undefined);
       </div>
     </div>
   </div>
-)}
+</div>

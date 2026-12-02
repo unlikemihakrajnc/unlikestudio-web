@@ -36,8 +36,6 @@ const projects = defineCollection({
       ogDescription: z.string().optional(),
       ogImage: z.string().optional(),
     }),
-    /** Keep for migrated pages; new projects can omit it. */
-    webflowPageId: z.string().optional(),
     /** Text blocks in order (CILJI STRANKE, NAŠA REŠITEV, REZULTATI). Body is Markdown. */
     sections: z.array(z.object({ title: z.string(), body: z.string() })),
     videosTitle: z.string().default('NAŠI IZDELKI'),

@@ -6,14 +6,13 @@ services:
   - "Meta oglaševanje"
 order: 3
 featured: false
-cover: "/images/6adc6c702eb5db44e8ae83fe_peugeot.webp"
+cover: "/images/peugeot.webp"
 coverAlt: "Peugeot – Unlike Studios"
-coverSrcset: "/images/6adc6c702eb5db44e8ae83fe_peugeot-p-500.webp 500w, /images/6adc6c702eb5db44e8ae83fe_peugeot-p-800.webp 800w, /images/6adc6c702eb5db44e8ae83fe_peugeot-p-1080.webp 1080w, /images/6adc6c702eb5db44e8ae83fe_peugeot-p-1600.webp 1600w, /images/6adc6c702eb5db44e8ae83fe_peugeot-p-2000.webp 2000w, /images/6adc6c702eb5db44e8ae83fe_peugeot-p-2600.webp 2600w, /images/6adc6c702eb5db44e8ae83fe_peugeot.webp 3200w"
+coverSrcset: "/images/peugeot-500.webp 500w, /images/peugeot-800.webp 800w, /images/peugeot-1080.webp 1080w, /images/peugeot-1600.webp 1600w, /images/peugeot-2000.webp 2000w, /images/peugeot-2600.webp 2600w, /images/peugeot.webp 3200w"
 seo:
   title: "Peugeot - Unlike Studios"
   description: "Peugeot je sinonim za brezčasen francoski dizajn in inovativnost, ki s svojo prepoznavno eleganco že desetletja navdušuje slovenske voznike."
-  ogImage: "/images/6adc6c702eb5db44e8ae83fe_peugeot.webp"
-webflowPageId: "6adc66816e2eedb06b1c9cab"
+  ogImage: "/images/peugeot.webp"
 sections:
   - title: "CILJI STRANKE"
     body: |

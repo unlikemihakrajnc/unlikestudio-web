@@ -6,14 +6,13 @@ services:
   - "Video vsebina kratkega formata"
 order: 12
 featured: false
-cover: "/images/6adc6c70ed4b75803cf271cd_kappi.webp"
+cover: "/images/kappi.webp"
 coverAlt: "Kappi Studio – Unlike Studios"
-coverSrcset: "/images/6adc6c70ed4b75803cf271cd_kappi-p-500.webp 500w, /images/6adc6c70ed4b75803cf271cd_kappi.webp 600w"
+coverSrcset: "/images/kappi-500.webp 500w, /images/kappi.webp 600w"
 seo:
   title: "Kappi Studio - Unlike Studios"
   description: "Studio za notranje oblikovanje."
-  ogImage: "/images/6adc6c70ed4b75803cf271cd_kappi.webp"
-webflowPageId: "6adc66888c37f58441790b29"
+  ogImage: "/images/kappi.webp"
 sections:
   - title: "CILJI STRANKE"
     body: |

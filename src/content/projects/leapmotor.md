@@ -6,14 +6,13 @@ services:
   - "Video vsebina kratkega formata"
 order: 6
 featured: false
-cover: "/images/6adc6c718066dde8cad4ef81_leapmotor.webp"
+cover: "/images/leapmotor.webp"
 coverAlt: "Leapmotor – Unlike Studios"
-coverSrcset: "/images/6adc6c718066dde8cad4ef81_leapmotor-p-500.webp 500w, /images/6adc6c718066dde8cad4ef81_leapmotor-p-800.webp 800w, /images/6adc6c718066dde8cad4ef81_leapmotor-p-1080.webp 1080w, /images/6adc6c718066dde8cad4ef81_leapmotor-p-1600.webp 1600w, /images/6adc6c718066dde8cad4ef81_leapmotor-p-2000.webp 2000w, /images/6adc6c718066dde8cad4ef81_leapmotor-p-2600.webp 2600w, /images/6adc6c718066dde8cad4ef81_leapmotor.webp 3200w"
+coverSrcset: "/images/leapmotor-500.webp 500w, /images/leapmotor-800.webp 800w, /images/leapmotor-1080.webp 1080w, /images/leapmotor-1600.webp 1600w, /images/leapmotor-2000.webp 2000w, /images/leapmotor-2600.webp 2600w, /images/leapmotor.webp 3200w"
 seo:
   title: "Leapmotor - Unlike Studios"
   description: "Leapmotor je nova znamka pametnih električnih avtomobilov, ki se osredotoča na visoko tehnologijo po dostopni ceni."
-  ogImage: "/images/6adc6c718066dde8cad4ef81_leapmotor.webp"
-webflowPageId: "6adc66829e587cdac7221774"
+  ogImage: "/images/leapmotor.webp"
 sections:
   - title: "CILJI STRANKE"
     body: |
