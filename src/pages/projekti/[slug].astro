@@ -18,6 +18,8 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const d = project.data;
+// "Client (Project type)": the part in brackets goes on its own line and the title uses the full container width.
+const [, titleMain, titleSuffix] = d.title.match(/^(.+?)\s+(\(.+\))$/) ?? [null, d.title, undefined];
 const md = (s: string) => (marked.parse(s.trim(), { async: false }) as string).replace(/<ul>/g, '<ul role="list">');
 
 const jsonLd = [
@@ -54,11 +56,11 @@ const jsonLd = [
     <Navbar variant="project" />
     <section class="section project-hero">
       <div class="container">
-        <div class="project-single-title-wrap">
+        <div class:list={['project-single-title-wrap', { 'has-suffix': titleSuffix }]}>
           <div class="animation-content-wrap">
             <div class="animation-content">
               <h2 aria-level="1" class="secondary-title capitalize project-title">
-                {d.title}
+                {titleMain} {titleSuffix && <span class="project-title-suffix">{titleSuffix}</span>}
               </h2>
             </div>
           </div>
@@ -189,11 +191,20 @@ const jsonLd = [
 </BaseLayout>
 
 <style is:global>
-  /* Long words in the title (e.g. "(PREDSTAVITVENI") are wider than the 555px title column and would be
-     clipped by the heading mask. Let only the title grow to its longest word; shorter titles are unaffected. */
-  @media screen and (min-width: 992px) {
-    .project-single-title-wrap > .animation-content-wrap:first-child {
-      min-width: min-content;
-    }
+  /* Titles like "Leapmotor: Zgodba o uspehu (Predstavitveni video)" don't fit the indented 555px column:
+     align them with the content below and break before the brackets. Titles without brackets are unaffected. */
+  .project-single-title-wrap.has-suffix {
+    max-width: none;
+    margin-left: 0;
+  }
+  .project-single-title-wrap.has-suffix .project-title {
+    text-wrap: balance; /* no single word left alone on a line */
+    padding-bottom: 0.08em; /* the heading mask would clip the bottom of the brackets */
+  }
+  .project-single-title-wrap.has-suffix .description-regular {
+    max-width: 555px;
+  }
+  .project-title-suffix {
+    display: block;
   }
 </style>
