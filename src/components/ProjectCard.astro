@@ -21,6 +21,8 @@ const d = project.data;
 const href = `/projekti/${project.id}`;
 const title = d.cardTitle ?? d.title;
 const isWide = variant === 'wide' && !!d.coverWide;
+// Badge on the cover: horizontal video production vs. vertical content for social media.
+const badge = d.coverWide ? 'Video produkcija' : 'Družbena omrežja';
 const onProjectPage = variant !== 'home';
 const alt = d.coverAlt ?? `${d.title} – Unlike Studios`;
 // Same responsive-image hints Webflow generated: fixed 479px column on /project, intrinsic width on home.
@@ -46,7 +48,7 @@ if (isWide) {
 
 <div class:list={onProjectPage ? ['project-item', { 'is-wide': isWide }] : undefined}>
   <div class="project-card">
-    <a aria-label={title} href={href} class="project-card-image-box w-inline-block">
+    <a aria-label={`${title} – ${badge}`} href={href} class="project-card-image-box w-inline-block">
       <img
         src={imgSrc}
         loading={eager ? 'eager' : 'lazy'}
@@ -56,6 +58,7 @@ if (isWide) {
         alt={alt}
         class="project-card-image"
       />
+      <span class="project-card-badge">{badge}</span>
     </a>
     <div class="project-card-content-box">
       <a aria-label={title} href={href} class="project-card-title-box w-inline-block">
@@ -68,6 +71,32 @@ if (isWide) {
 </div>
 
 <style is:global>
+  .project-card-image-box {
+    position: relative;
+  }
+  /* Same look as the service badges on project pages (.project-services-badge). */
+  .project-card-badge {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 1;
+    padding: 0.5rem 0.75rem;
+    border-radius: 1rem;
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+    font-family: Quicksand, Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  @media screen and (max-width: 991px) {
+    .project-card-badge {
+      top: 1rem;
+      right: 1rem;
+      font-size: 0.875rem;
+    }
+  }
   /* Full-width card on /project: horizontal frame across all columns. */
   .project-item.is-wide {
     grid-column: 1 / -1;

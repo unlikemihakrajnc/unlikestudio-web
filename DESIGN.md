@@ -221,7 +221,8 @@ Tactile and loud: an orange pill whose label is a two-line mask.
 
 ### Chips (service badges)
 - **Style:** Signal Orange ground, Paper Grey Quicksand text 1.125rem (0.875rem ≥1280px, 1rem on mobile), 1rem radius, 0.5rem × 0.75rem padding, wrapping row with 1rem gap.
-- Used only for "Storitve katere smo izvedli" on project pages. Text must match a service name from `src/data/services.ts`.
+- **Cover badge** (`.project-card-badge` in `ProjectCard.astro`): a smaller chip (1rem, 0.875rem ≤991px) in the top right corner of project card images. Only two texts: "Video produkcija" (horizontal projects) and "Družbena omrežja" (the rest).
+- The service badges are used only for "Storitve katere smo izvedli" on project pages. Text must match a service name from `src/data/services.ts`.
 
 ### Cards / Containers
 - **Project card** (`ProjectCard.astro`): portrait image in a 3rem-radius frame (image scales to 1.05 on hover over 1 s), title below in Futura Condensed 2rem uppercase: white on the black home section, orange on /project. Horizontal video projects (`coverWide`) get a full-width 2.35:1 card on /project (16:9 on mobile) with a 3rem title.

@@ -96,7 +96,7 @@ gallery:                                   # optional
 ```
 
 4. `webflowPageId` is only for migrated pages — leave it out for new projects.
-5. The card appears on `/project` automatically. The grid alternates: one full-width project (has `coverWide`), then three normal ones; each group is sorted by `order`. Renumber `order` if you insert in the middle. Keep three normal projects per wide one, otherwise the last row has gaps. `coverWide` is a clean horizontal still (no subtitles), cropped to 2.35:1, at least 1600px wide.
+5. The card appears on `/project` automatically. The grid alternates: one full-width project (has `coverWide`), then three normal ones; each group is sorted by `order`. Renumber `order` if you insert in the middle. Keep three normal projects per wide one, otherwise the last row has gaps. `coverWide` is a clean horizontal still (no subtitles), cropped to 2.35:1, at least 1600px wide. The badge on the cover is automatic: "Video produkcija" with `coverWide`, "Družbena omrežja" without.
 6. If you add the client's logo to the home strip, see below.
 7. `npm run build` (it first runs `scripts/optimize-images.mjs`, which writes 480/800/1200px WebP variants of the cover and gallery images to `public/images/opt/`; the card and gallery pick them up automatically), then check `/project` and `/projekti/<slug>` at 1440 / 768 / 390.
 
