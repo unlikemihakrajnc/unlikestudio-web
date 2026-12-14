@@ -2,14 +2,17 @@
 /**
  * Project card (cover image + title), markup 1:1 with Webflow.
  *  - variant "grid": /project page (orange title, .project-item wrapper)
+ *  - variant "wide": /project page, full-width card with the horizontal `coverWide` image
  *  - variant "home": "Naši projekti" on the home page (white title, plain wrapper)
  */
+import path from 'node:path';
+import sharp from 'sharp';
 import type { CollectionEntry } from 'astro:content';
 import { optimizedSrcset } from '../utils/responsive';
 
 interface Props {
   project: CollectionEntry<'projects'>;
-  variant?: 'grid' | 'home';
+  variant?: 'grid' | 'wide' | 'home';
   /** Load immediately (first card above the fold = Largest Contentful Paint). */
   eager?: boolean;
 }
@@ -17,18 +20,31 @@ const { project, variant = 'grid', eager = false } = Astro.props;
 const d = project.data;
 const href = `/projekti/${project.id}`;
 const title = d.cardTitle ?? d.title;
+const isWide = variant === 'wide' && !!d.coverWide;
+const onProjectPage = variant !== 'home';
 const alt = d.coverAlt ?? `${d.title} – Unlike Studios`;
 // Same responsive-image hints Webflow generated: fixed 479px column on /project, intrinsic width on home.
 const maxW = d.coverSrcset ? Math.max(...d.coverSrcset.split(',').map((s) => parseInt(s.trim().split(' ')[1], 10))) : 0;
-const sizes = d.coverSizes ?? (variant === 'grid' ? '(max-width: 479px) 100vw, 479px' : `(max-width: ${maxW}px) 100vw, ${maxW}px`);
+const sizes = d.coverSizes ?? (onProjectPage ? '(max-width: 479px) 100vw, 479px' : `(max-width: ${maxW}px) 100vw, ${maxW}px`);
 // Prefer the small WebP variants from scripts/optimize-images.mjs (card is at most ~440px wide).
-const opt = optimizedSrcset(d.cover);
-const imgSrc = opt?.src ?? d.cover;
-const imgSrcset = opt?.srcset ?? d.coverSrcset;
-const imgSizes = opt ? '(max-width: 479px) 100vw, (max-width: 991px) 50vw, 440px' : d.coverSrcset ? sizes : undefined;
+const opt = optimizedSrcset(isWide ? d.coverWide! : d.cover);
+let imgSrc = opt?.src ?? d.cover;
+let imgSrcset = opt?.srcset ?? d.coverSrcset;
+let imgSizes = opt ? '(max-width: 479px) 100vw, (max-width: 991px) 50vw, 440px' : d.coverSrcset ? sizes : undefined;
+if (isWide) {
+  // Full container width (max 1360px), so the original is offered on top of the small variants.
+  imgSrc = d.coverWide!;
+  if (opt) {
+    const { width } = await sharp(path.join(process.cwd(), 'public', decodeURIComponent(imgSrc))).metadata();
+    imgSrcset = `${opt.srcset}, ${imgSrc} ${width}w`;
+    imgSizes = '(max-width: 1390px) calc(100vw - 30px), 1360px';
+  } else {
+    imgSrcset = imgSizes = undefined;
+  }
+}
 ---
 
-<div class={variant === 'grid' ? 'project-item' : undefined}>
+<div class:list={onProjectPage ? ['project-item', { 'is-wide': isWide }] : undefined}>
   <div class="project-card">
     <a aria-label={title} href={href} class="project-card-image-box w-inline-block">
       <img
@@ -43,10 +59,52 @@ const imgSizes = opt ? '(max-width: 479px) 100vw, (max-width: 991px) 50vw, 440px
     </a>
     <div class="project-card-content-box">
       <a aria-label={title} href={href} class="project-card-title-box w-inline-block">
-        <h6 aria-level={variant === 'grid' ? 2 : 3} class={variant === 'grid' ? 'small-title capitalize orange' : 'small-title capitalize'}>
+        <h6 aria-level={onProjectPage ? 2 : 3} class={onProjectPage ? 'small-title capitalize orange' : 'small-title capitalize'}>
           {title}
         </h6>
       </a>
     </div>
   </div>
 </div>
+
+<style is:global>
+  /* Full-width card on /project: horizontal frame across all columns. */
+  .project-item.is-wide {
+    grid-column: 1 / -1;
+  }
+  .project-item.is-wide .project-card-image-box {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.35;
+    margin-bottom: 18px;
+  }
+  .project-item.is-wide .project-card-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+  }
+  .project-item.is-wide .small-title {
+    font-size: 3rem;
+    line-height: 1.1;
+  }
+  /* Keep rows of three on tablets, so no card is left alone above a wide one. */
+  @media screen and (min-width: 768px) and (max-width: 991px) {
+    .project-grid:has(.is-wide) {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+  @media screen and (max-width: 767px) {
+    .project-grid:has(.is-wide) {
+      grid-auto-flow: dense;
+    }
+    .project-item.is-wide .project-card-image-box {
+      aspect-ratio: 16 / 9;
+    }
+    .project-item.is-wide .small-title {
+      font-size: 2rem;
+    }
+  }
+</style>

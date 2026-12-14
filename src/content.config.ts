@@ -24,6 +24,8 @@ const projects = defineCollection({
     featuredOrder: z.number().optional(),
     /** Card image, 4:5-ish portrait. Put files in public/images/. */
     cover: z.string(),
+    /** Horizontal image (2.35:1, ~2600px wide). With it the project gets a full-width card on /project. */
+    coverWide: z.string().optional(),
     coverAlt: z.string().optional(),
     coverSrcset: z.string().optional(),
     coverSizes: z.string().optional(),

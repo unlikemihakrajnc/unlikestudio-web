@@ -186,7 +186,7 @@ A two-mood palette: Ink Black and Paper Grey grounds, one hot orange accent, gre
 - **Container:** `.container` max 1390px, centred, 15px side padding. The navbar uses `.auto-container` (Webflow `w-container`).
 - **Sections:** full-width `.section` bands, Paper Grey by default, `border-top: 1px solid #000`, vertical padding 5rem → 60px (≤991) → 50px (≤767) → 40px (≤479). Dark variants: `.bg-black`, `.inner-hero` (170px top for the fixed navbar → 160 / 150 / 140px), `.cta` (100px → 80 / 70 / 60px), `footer.section.footer`.
 - **Breakpoints (Webflow):** desktop >991px, tablet ≤991px, mobile landscape ≤767px, mobile ≤479px; one extra step ≥1280px for display sizes.
-- **Grids:** project grid 3 columns, 3rem column gap, 40px row gap → 2 columns (16px / 30px) ≤991 → 1 column ≤479. Services grid 2 columns, 16px gap → 1 column ≤767. Project gallery 3 columns, 12px gap → 2 columns, 8px gap ≤767. Section headers are a two-sided row: eyebrow left, headline right-aligned (`.hero-inner-title-wrap`).
+- **Grids:** project grid 3 columns, 3rem column gap, 40px row gap → 2 columns (16px / 30px) ≤991 → 1 column ≤479. On /project a full-width 2.35:1 card alternates with a row of three (the row of three stays down to 768px). Services grid 2 columns, 16px gap → 1 column ≤767. Project gallery 3 columns, 12px gap → 2 columns, 8px gap ≤767. Section headers are a two-sided row: eyebrow left, headline right-aligned (`.hero-inner-title-wrap`).
 - **Project page:** a vertical stack of content rows (`.project-bottom-flex-box`, 60px → 40 / 30 / 24px gap); each row is title left, content right (`.project-single-content-box`, wraps to a column on tablet).
 - **Navbar:** fixed to the top, transparent over dark heroes with a black bottom border; on scroll it fills and the logo swaps white → black. Project pages use the light variant (black logo, fills Paper Grey on scroll). Collapses to a full-height black menu at ≤991px.
 
@@ -224,7 +224,7 @@ Tactile and loud: an orange pill whose label is a two-line mask.
 - Used only for "Storitve katere smo izvedli" on project pages. Text must match a service name from `src/data/services.ts`.
 
 ### Cards / Containers
-- **Project card** (`ProjectCard.astro`): portrait image in a 3rem-radius frame (image scales to 1.05 on hover over 1 s), title below in Futura Condensed 2rem uppercase: white on the black home section, orange on /project.
+- **Project card** (`ProjectCard.astro`): portrait image in a 3rem-radius frame (image scales to 1.05 on hover over 1 s), title below in Futura Condensed 2rem uppercase: white on the black home section, orange on /project. Horizontal video projects (`coverWide`) get a full-width 2.35:1 card on /project (16:9 on mobile) with a 3rem title.
 - **Service card** (`ServiceCards.astro`): Ink Black tile, min-height 30rem, centred Futura Condensed title and Quicksand description; on hover the tile turns Signal Orange and text turns black.
 - **Team card** (`TeamCards.astro`): portrait photo revealed by three orange columns collapsing (the "Image show effect"), first name and last name stacked in orange Futura 3rem (2rem mobile), position below.
 - **Testimonial slide** (`TestimonialSlides.astro`): centred Geist 1rem text, optional bold pull-quote line, author in uppercase black Quicksand, role in Graphite Text. Webflow slider with arrows and round dots.

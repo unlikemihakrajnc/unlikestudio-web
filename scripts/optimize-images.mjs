@@ -4,7 +4,7 @@
  *
  *   public/images/foo.jpg  ->  public/images/opt/foo-480.webp, foo-800.webp, foo-1200.webp
  *
- * - Reads every `cover:` and gallery `src:` from src/content/projects/*.md.
+ * - Reads every `cover:`, `coverWide:` and gallery `src:` from src/content/projects/*.md.
  * - Never upscales (a width larger than the original is skipped) and skips variants that already exist,
  *   so it is cheap to run on every `npm run dev` / `npm run build` (wired as predev/prebuild).
  * - The templates pick the variants up through src/utils/responsive.ts; when a variant is missing they fall
@@ -24,7 +24,7 @@ const srcs = new Set();
 for (const f of fs.readdirSync(path.join(root, 'src/content/projects'))) {
   if (!f.endsWith('.md')) continue;
   const md = fs.readFileSync(path.join(root, 'src/content/projects', f), 'utf8');
-  for (const m of md.matchAll(/^\s*(?:cover|-?\s*src):\s*"(\/images\/[^"]+)"/gm)) srcs.add(m[1]);
+  for (const m of md.matchAll(/^\s*(?:cover|coverWide|-?\s*src):\s*"(\/images\/[^"]+)"/gm)) srcs.add(m[1]);
 }
 
 let made = 0;

@@ -63,6 +63,7 @@ services:                                  # badges; reuse names from src/data/s
 order: 20                                  # position on /project (1 = first)
 featured: false                            # true = on the home page (keep exactly 3 featured, set featuredOrder 1-3)
 cover: "/images/novastranka-cover.webp"
+coverWide: "/images/novastranka-wide.webp" # optional, only for horizontal video projects: full-width card on /project
 coverAlt: "Ime stranke – Unlike Studios"
 seo:
   title: "Ime stranke - Unlike Studios"    # pattern used by every project
@@ -95,7 +96,7 @@ gallery:                                   # optional
 ```
 
 4. `webflowPageId` is only for migrated pages — leave it out for new projects.
-5. The card appears on `/project` automatically (sorted by `order`). Renumber `order` if you insert in the middle.
+5. The card appears on `/project` automatically. The grid alternates: one full-width project (has `coverWide`), then three normal ones; each group is sorted by `order`. Renumber `order` if you insert in the middle. Keep three normal projects per wide one, otherwise the last row has gaps. `coverWide` is a clean horizontal still (no subtitles), cropped to 2.35:1, at least 1600px wide.
 6. If you add the client's logo to the home strip, see below.
 7. `npm run build` (it first runs `scripts/optimize-images.mjs`, which writes 480/800/1200px WebP variants of the cover and gallery images to `public/images/opt/`; the card and gallery pick them up automatically), then check `/project` and `/projekti/<slug>` at 1440 / 768 / 390.
 
@@ -109,7 +110,7 @@ Edit the array in the matching `src/data/*.ts` file — order in the array = ord
 
 - **Testimonial:** `headline` (optional bold quote), `body` (HTML allowed, `<br />` for line breaks), `author`, `role`. `image` is required by the type but hidden by the design — reuse an existing one.
 - **Team member:** photo in `public/images/` (portrait), `firstName`, `lastName` (rendered on two lines), `position`. For `revealId`, reuse any existing member's id — webflow.js animates every element with that id (`[data-w-id="id"]`).
-- **Client logo:** orange (#eb5624) logo on a transparent background, `.webp`, ~600px wide. Add `{ name, src }` to `clients.ts`. Do not set `marqueeLoop` (new logos must loop).
+- **Client logo:** orange (#eb5624) logo on a transparent background, `.webp`, ~600px wide. Add `{ name, src }` to `clients.ts`. Crop away transparent margins: the gap between logos is measured from image edge to image edge.
 - **Service:** `{ title, description }`. The grid is 2 columns on desktop, so keep an even count.
 
 ### Add a new section or page

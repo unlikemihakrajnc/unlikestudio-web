@@ -7,6 +7,7 @@ services:
 order: 14
 featured: false
 cover: "/images/6adc6c701edfc7067a7d340c_golden%20eagle.webp"
+coverWide: "/images/golden-eagle-trophy-wide.webp"
 coverAlt: "Golden Eagle Trophy – Unlike Studios"
 coverSrcset: "/images/6adc6c701edfc7067a7d340c_golden%20eagle-p-500.webp 500w, /images/6adc6c701edfc7067a7d340c_golden%20eagle.webp 600w"
 seo:

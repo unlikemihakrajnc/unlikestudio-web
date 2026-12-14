@@ -5,8 +5,10 @@ tagline: "Leapmotor je nova znamka pametnih električnih avtomobilov, ki se osre
 services:
   - "Video produkcija"
 order: 1
-featured: false
+featured: true
+featuredOrder: 3
 cover: "/images/leapmotor-zgodba-o-uspehu-cover.webp"
+coverWide: "/images/leapmotor-zgodba-o-uspehu-wide.webp"
 coverAlt: "Modri Leapmotor na ovinkasti gozdni cesti, kader iz videa Zgodba o uspehu"
 seo:
   title: "Leapmotor: Zgodba o uspehu (Predstavitveni video) - Unlike Studios"

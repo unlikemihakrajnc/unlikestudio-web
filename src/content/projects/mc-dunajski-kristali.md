@@ -7,6 +7,7 @@ services:
 order: 3
 featured: false
 cover: "/images/6ab574c4c486123eb2ba59b2_mc-dunajski-kristali-cover.webp"
+coverWide: "/images/mc-dunajski-kristali-wide.webp"
 coverAlt: "Medicinski center Dunajski kristali – Unlike Studios"
 seo:
   title: "Medicinski center Dunajski kristali (Predstavitveni video) - Unlike Studios"

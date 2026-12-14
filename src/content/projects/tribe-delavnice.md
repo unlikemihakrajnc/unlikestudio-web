@@ -7,6 +7,7 @@ services:
 order: 12
 featured: false
 cover: "/images/6adc6c708066dde8cad4ef6a_tribe%20delavnica.webp"
+coverWide: "/images/tribe-delavnice-wide.webp"
 coverAlt: "Tribe delavnice – Unlike Studios"
 coverSrcset: "/images/6adc6c708066dde8cad4ef6a_tribe%20delavnica-p-500.webp 500w, /images/6adc6c708066dde8cad4ef6a_tribe%20delavnica.webp 600w"
 seo:

@@ -7,6 +7,14 @@ import { getCollection } from 'astro:content';
 
 // All projects, ordered by `order` in each src/content/projects/*.md
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+// Rhythm of the grid: one full-width project (has `coverWide`), then a row of three, and so on.
+const wide = projects.filter((p) => p.data.coverWide);
+const small = projects.filter((p) => !p.data.coverWide);
+const layout: { project: (typeof projects)[number]; variant: 'wide' | 'grid' }[] = [];
+while (wide.length || small.length) {
+  layout.push(...wide.splice(0, 1).map((project) => ({ project, variant: 'wide' as const })));
+  layout.push(...small.splice(0, 3).map((project) => ({ project, variant: 'grid' as const })));
+}
 
 const seo = {
   title: 'Projekti – Unlike Studios',
@@ -87,8 +95,8 @@ const seo = {
       <section id="projects" class="section project">
         <div class="container">
           <div class="project-grid">
-            {projects.map((p, i) => (
-              <ProjectCard project={p} variant="grid" eager={i === 0} />
+            {layout.map(({ project, variant }, i) => (
+              <ProjectCard project={project} variant={variant} eager={i === 0} />
             ))}
           </div>
         </div>
