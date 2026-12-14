@@ -319,25 +319,27 @@ const seo = {
                     GOVORIJO SAMI ZASE.
                   </h2>
                 </div>
-                <a
-                  href="/project"
-                  data-w-id="c6d98ec2-89d2-360f-da79-c0252b992cc8"
-                  style="opacity:0"
-                  class="primary-button primary-color pacing w-inline-block"
-                >
-                  <div class="primary-button-content">
-                    <div class="primary-button-text-wrap">
-                      <div class="primary-button-text white">Poglej vse</div>
-                      <div class="primary-button-hover-text white">Poglej vse</div>
-                    </div>
-                  </div>
-                </a>
               </div>
             </div>
             <div class="project-grid">
               {featured.map((p) => (
                 <ProjectCard project={p} variant="home" />
               ))}
+            </div>
+            <div class="projects-more">
+              <a
+                href="/project"
+                data-w-id="c6d98ec2-89d2-360f-da79-c0252b992cc8"
+                style="opacity:0"
+                class="primary-button primary-color pacing w-inline-block"
+              >
+                <div class="primary-button-content">
+                  <div class="primary-button-text-wrap">
+                    <div class="primary-button-text white">Poglej vse</div>
+                    <div class="primary-button-hover-text white">Poglej vse</div>
+                  </div>
+                </div>
+              </a>
             </div>
           </div>
         </div>
@@ -463,3 +465,11 @@ const seo = {
     <Footer />
   </div>
 </BaseLayout>
+
+<style>
+  /* "Poglej vse" below the three featured projects (parent gap does the spacing). */
+  .projects-more {
+    display: flex;
+    justify-content: center;
+  }
+</style>
