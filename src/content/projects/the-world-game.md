@@ -7,6 +7,7 @@ services:
 order: 20
 featured: false
 cover: "/images/6adc6c71201fda999cc277ce_world%20game.webp"
+coverWide: "/images/the-world-game-wide.webp"
 coverAlt: "The world game – Unlike Studios"
 coverSrcset: "/images/6adc6c71201fda999cc277ce_world%20game-p-500.webp 500w, /images/6adc6c71201fda999cc277ce_world%20game.webp 600w"
 seo:
