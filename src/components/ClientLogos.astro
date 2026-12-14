@@ -1,23 +1,25 @@
 ---
 /**
- * Endless client-logo strip (home). Renders 4 copies of the strip; Webflow's "Sponsor Logo Moving"
- * interaction (data-w-id on the first copy) slides each copy -100% over 40 s.
- * Data: src/data/clients.ts. Logos render at most 10rem (160px) wide, so `sizes` is fixed to 160px.
+ * Endless client-logo strip (home). Renders 4 identical copies of the strip; Webflow's "Sponsor Logo Moving"
+ * interaction (data-w-id on the first copy) slides each copy -100% of its own width over 40 s, so the copies
+ * must be equally wide. Data: src/data/clients.ts. Logos render at most 10rem (160px) wide.
  */
+import path from 'node:path';
+import sharp from 'sharp';
 import { clients } from '../data/clients';
 
 const COPIES = 4;
-const strips = Array.from({ length: COPIES }, (_, i) =>
-  clients
-    .filter((c) => i === 0 || c.marqueeLoop !== false)
-    .map((c) =>
-      i > 0 && c.loopCopy ? { ...c, srcset: c.loopCopy.srcset, sizes: c.loopCopy.sizes, extraClass: c.loopCopy.extraClass } : c,
-    ),
+// The aspect ratio reserves each logo's width before its lazy image loads, so the strip never changes length.
+const logos = await Promise.all(
+  clients.map(async (c) => {
+    const { width, height } = await sharp(path.join(process.cwd(), 'public', decodeURIComponent(c.src))).metadata();
+    return { ...c, ratio: (width! / height!).toFixed(4) };
+  }),
 );
 ---
 
 <div class="main-sponsor-image-wrapper">
-  {strips.map((logos, i) => (
+  {Array.from({ length: COPIES }, (_, i) => (
     <div data-w-id={i === 0 ? '54d1d5ac-8df5-b02a-1112-cd5293108610' : undefined} class="sponsor-image-wrap">
       {logos.map((l) => (
         <div class="sponsor-image-block">
@@ -28,9 +30,43 @@ const strips = Array.from({ length: COPIES }, (_, i) =>
             srcset={l.srcset}
             alt={l.name}
             class={l.extraClass ? `brand-logo ${l.extraClass}` : 'brand-logo'}
+            style={`--ratio:${l.ratio}`}
           />
         </div>
       ))}
     </div>
   ))}
 </div>
+
+<style is:global>
+  /* Same gap between all logos, also where one copy of the strip meets the next:
+     half of the gap on each side of every logo instead of equally wide cells. */
+  .main-sponsor-image-wrapper {
+    --logo-gap: 8rem;
+    --logo-height: 5rem;
+  }
+  .main-sponsor-image-wrapper .sponsor-image-wrap {
+    flex: none;
+    gap: 0;
+  }
+  .main-sponsor-image-wrapper .sponsor-image-block {
+    flex: none;
+    width: auto;
+    min-width: 0;
+    padding: 0 calc(var(--logo-gap) / 2);
+  }
+  .main-sponsor-image-wrapper .brand-logo {
+    width: auto;
+    height: min(var(--logo-height), 10rem / var(--ratio));
+    aspect-ratio: var(--ratio);
+  }
+  @media screen and (max-width: 767px) {
+    .main-sponsor-image-wrapper {
+      --logo-gap: 3.5rem;
+      --logo-height: 2.5rem;
+    }
+    .main-sponsor-image-wrapper .brand-logo.swy {
+      --logo-height: 1.5rem;
+    }
+  }
+</style>
