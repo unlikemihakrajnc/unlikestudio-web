@@ -187,3 +187,13 @@ const jsonLd = [
     <Footer />
   </div>
 </BaseLayout>
+
+<style is:global>
+  /* Long words in the title (e.g. "(PREDSTAVITVENI") are wider than the 555px title column and would be
+     clipped by the heading mask. Let only the title grow to its longest word; shorter titles are unaffected. */
+  @media screen and (min-width: 992px) {
+    .project-single-title-wrap > .animation-content-wrap:first-child {
+      min-width: min-content;
+    }
+  }
+</style>
