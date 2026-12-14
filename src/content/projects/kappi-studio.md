@@ -4,7 +4,7 @@ title: "Kappi Studio"
 tagline: "Studio za notranje oblikovanje."
 services:
   - "Video vsebina kratkega formata"
-order: 12
+order: 13
 featured: false
 cover: "/images/6adc6c70ed4b75803cf271cd_kappi.webp"
 coverAlt: "Kappi Studio – Unlike Studios"

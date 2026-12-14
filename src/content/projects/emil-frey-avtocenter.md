@@ -4,7 +4,7 @@ title: "EMIL FREY AVTOCENTER"
 tagline: "Emil Frey Avtocenter je največji ponudnik vozil v Sloveniji, ki pod eno streho združuje prodajo in servisiranje širokega nabora priznanih avtomobilskih znamk."
 services:
   - "Video vsebina kratkega formata"
-order: 5
+order: 6
 featured: true
 featuredOrder: 3
 cover: "/images/6adc6c70c32f9cb2363d0a92_emil%20frey.webp"

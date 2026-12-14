@@ -1,16 +1,16 @@
 ---
 # Projekt: /projekti/leapmotor
-title: "Leapmotor"
+title: "Leapmotor (Družbena omrežja)"
 tagline: "Leapmotor je nova znamka pametnih električnih avtomobilov, ki se osredotoča na visoko tehnologijo po dostopni ceni."
 services:
   - "Video vsebina kratkega formata"
-order: 6
+order: 7
 featured: false
 cover: "/images/6adc6c718066dde8cad4ef81_leapmotor.webp"
 coverAlt: "Leapmotor – Unlike Studios"
 coverSrcset: "/images/6adc6c718066dde8cad4ef81_leapmotor-p-500.webp 500w, /images/6adc6c718066dde8cad4ef81_leapmotor-p-800.webp 800w, /images/6adc6c718066dde8cad4ef81_leapmotor-p-1080.webp 1080w, /images/6adc6c718066dde8cad4ef81_leapmotor-p-1600.webp 1600w, /images/6adc6c718066dde8cad4ef81_leapmotor-p-2000.webp 2000w, /images/6adc6c718066dde8cad4ef81_leapmotor-p-2600.webp 2600w, /images/6adc6c718066dde8cad4ef81_leapmotor.webp 3200w"
 seo:
-  title: "Leapmotor - Unlike Studios"
+  title: "Leapmotor (Družbena omrežja) - Unlike Studios"
   description: "Leapmotor je nova znamka pametnih električnih avtomobilov, ki se osredotoča na visoko tehnologijo po dostopni ceni."
   ogImage: "/images/6adc6c718066dde8cad4ef81_leapmotor.webp"
 webflowPageId: "6adc66829e587cdac7221774"

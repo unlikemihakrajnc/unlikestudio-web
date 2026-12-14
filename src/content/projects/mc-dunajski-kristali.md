@@ -4,7 +4,7 @@ title: "MC Dunajski kristali (Predstavitveni video)"
 tagline: "MC Dunajski kristali je zasebni medicinski center v Ljubljani, kjer pacienti od pregleda do posega in rehabilitacije opravijo vse na enem mestu."
 services:
   - "Video produkcija"
-order: 2
+order: 3
 featured: false
 cover: "/images/6ab574c4c486123eb2ba59b2_mc-dunajski-kristali-cover.webp"
 coverAlt: "MC Dunajski kristali – Unlike Studios"

@@ -4,7 +4,7 @@ title: "Tribe delavnice"
 tagline: "Delavnice za osebnostno in duhovno rast, ki potekajo v Sloveniji, predvsem v Bohinju in Ljubljani. Namenjene so posameznikom, ki želijo poglobiti stik s seboj, premagati notranje blokade ter razviti večjo čustveno in telesno prisotnost."
 services:
   - "Video produkcija"
-order: 11
+order: 12
 featured: false
 cover: "/images/6adc6c708066dde8cad4ef6a_tribe%20delavnica.webp"
 coverAlt: "Tribe delavnice – Unlike Studios"

@@ -4,7 +4,7 @@ title: "Bevog Brewery"
 tagline: "Bevog Brewery je priznana butična pivovarna iz Avstrije, znana po svojih inovativnih kraft pivih, prepoznavni vizualni podobi in močni povezavi z umetnostjo in kreativnostjo."
 services:
   - "Video vsebina kratkega formata"
-order: 9
+order: 10
 featured: false
 cover: "/images/6adc6c7099ce75507466e9c6_bevog.webp"
 coverAlt: "Bevog Brewery – Unlike Studios"
