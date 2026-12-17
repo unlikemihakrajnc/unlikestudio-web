@@ -22,6 +22,8 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     /** Position in the home grid when featured (1 = first). */
     featuredOrder: z.number().optional(),
+    /** true = not published: no page, no card, not in the sitemap. Set back to false to publish. */
+    hidden: z.boolean().default(false),
     /** Card image, 4:5-ish portrait. Put files in public/images/. */
     cover: z.string(),
     /** Horizontal image (2.35:1, ~2600px wide). With it the project gets a full-width card on /project. */

@@ -100,6 +100,10 @@ gallery:                                   # optional
 6. If you add the client's logo to the home strip, see below.
 7. `npm run build` (it first runs `scripts/optimize-images.mjs`, which writes 480/800/1200px WebP variants of the cover and gallery images to `public/images/opt/`; the card and gallery pick them up automatically), then check `/project` and `/projekti/<slug>` at 1440 / 768 / 390.
 
+### Hide a project
+
+Add `hidden: true` to its frontmatter: no page, no card on `/project` or the home page, not in the sitemap. Delete the line (or set `false`) to publish it again. The grid on `/project` reflows by itself, so check the rows still come out in threes.
+
 ### Change the 3 projects on the home page
 
 Set `featured: true` + `featuredOrder: 1|2|3` on exactly three projects, and `featured: false` on the rest.

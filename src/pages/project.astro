@@ -6,7 +6,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
 
 // All projects, ordered by `order` in each src/content/projects/*.md
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects', (p) => !p.data.hidden)).sort((a, b) => a.data.order - b.data.order);
 // Rhythm of the grid: a row of three, then one full-width project (has `coverWide`), and so on.
 const wide = projects.filter((p) => p.data.coverWide);
 const small = projects.filter((p) => !p.data.coverWide);

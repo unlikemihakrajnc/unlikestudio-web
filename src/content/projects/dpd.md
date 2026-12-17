@@ -7,6 +7,7 @@ services:
   - "Fotografija"
 order: 2
 featured: false
+hidden: true # project not live yet; set to false to publish
 cover: "/images/dpd-cover.webp"
 coverAlt: "Božiček vstavlja paket v paketomat DPD"
 seo:
