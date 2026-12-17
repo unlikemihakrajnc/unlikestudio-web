@@ -6,13 +6,12 @@ services:
   - "Video vsebina kratkega formata"
 order: 19
 featured: false
-cover: "/images/6adc6c7008c0b17d55ef4479_tocka.webp"
-coverAlt: "Točka 213 – Unlike Studios"
-coverSrcset: "/images/6adc6c7008c0b17d55ef4479_tocka-p-500.webp 500w, /images/6adc6c7008c0b17d55ef4479_tocka.webp 600w"
+cover: "/images/tocka-213-cover.webp"
+coverAlt: "Natakarica za šankom Točke 213 ponuja vrček piva"
 seo:
   title: "Točka 213 - Unlike Studios"
   description: "Priljubljen bar v Ljubljani."
-  ogImage: "/images/6adc6c7008c0b17d55ef4479_tocka.webp"
+  ogImage: "/images/tocka-213-cover.webp"
 webflowPageId: "6adc668a6e2eedb06b1ca0e2"
 sections:
   - title: "CILJI STRANKE"
