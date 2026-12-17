@@ -1,6 +1,6 @@
 ---
 # Projekt: /projekti/leapmotor-zgodba-o-uspehu
-title: "Leapmotor: Zgodba o uspehu (Predstavitveni video)"
+title: "Leapmotor (Predstavitveni video)"
 tagline: "Leapmotor je nova znamka pametnih električnih avtomobilov, ki se osredotoča na visoko tehnologijo po dostopni ceni."
 services:
   - "Video produkcija"
@@ -9,9 +9,9 @@ featured: true
 featuredOrder: 3
 cover: "/images/leapmotor-zgodba-o-uspehu-cover.webp"
 coverWide: "/images/leapmotor-zgodba-o-uspehu-wide.webp"
-coverAlt: "Modri Leapmotor na ovinkasti gozdni cesti, kader iz videa Zgodba o uspehu"
+coverAlt: "Modri Leapmotor na ovinkasti gozdni cesti, kader iz predstavitvenega videa"
 seo:
-  title: "Leapmotor: Zgodba o uspehu (Predstavitveni video) - Unlike Studios"
+  title: "Leapmotor (Predstavitveni video) - Unlike Studios"
   description: "Video o uspešnem lansiranju znamke Leapmotor v Sloveniji, ki smo ga posneli za predvajanje na konferenci skupine Emil Frey."
   ogImage: "/images/leapmotor-zgodba-o-uspehu-cover.webp"
 sections:
@@ -21,5 +21,5 @@ sections:
 videosTitle: "NAŠ IZDELEK"
 videos:
   - youtubeId: "vcohR03Bd4k"
-    title: "Leapmotor: Zgodba o uspehu"
+    title: "Leapmotor – predstavitveni video"
 ---
