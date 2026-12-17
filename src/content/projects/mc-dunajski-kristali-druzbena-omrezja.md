@@ -6,7 +6,7 @@ services:
   - "Social media management"
   - "Video vsebina kratkega formata"
   - "Meta oglaševanje"
-order: 3
+order: 4
 featured: false
 cover: "/images/mc-dunajski-kristali-druzbena-omrezja-cover.webp"
 coverAlt: "Zdravnik in medicinska sestra se posvetujeta na hodniku Medicinskega centra Dunajski kristali"
