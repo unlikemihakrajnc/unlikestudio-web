@@ -1,6 +1,6 @@
 ---
 # Projekt: /projekti/mc-dunajski-kristali-druzbena-omrezja
-title: "Medicinski center Dunajski kristali (Družbena omrežja)"
+title: "Medicinski center Dunajski kristali"
 tagline: "Medicinski center Dunajski kristali je zasebna zdravstvena ustanova v Ljubljani, kjer pacienti od pregleda do posega in rehabilitacije opravijo vse na enem mestu. Prevzeli smo celotno vodenje njihovih družbenih omrežij."
 services:
   - "Social media management"
@@ -11,7 +11,7 @@ featured: false
 cover: "/images/mc-dunajski-kristali-druzbena-omrezja-cover.webp"
 coverAlt: "Zdravnik in medicinska sestra se posvetujeta na hodniku Medicinskega centra Dunajski kristali"
 seo:
-  title: "Medicinski center Dunajski kristali (Družbena omrežja) - Unlike Studios"
+  title: "Medicinski center Dunajski kristali - Unlike Studios"
   description: "Celovito vodenje družbenih omrežij za Medicinski center Dunajski kristali: kratki videi, organske objave in plačani oglasi na Facebooku in Instagramu."
   ogImage: "/images/mc-dunajski-kristali-druzbena-omrezja-cover.webp"
 sections:
