@@ -4,7 +4,7 @@ title: "Swy"
 tagline: "SWY je slovenska blagovna znamka športnih oblačil, specializirana za udobna in funkcionalna oblačila za aktivno preživljanje prostega časa."
 services:
   - "Video produkcija"
-order: 15
+order: 16
 featured: false
 cover: "/images/6adc6c7082bc4b674a2308e1_swy.webp"
 coverAlt: "Swy – Unlike Studios"

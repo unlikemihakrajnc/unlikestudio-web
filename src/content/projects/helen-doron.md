@@ -4,7 +4,7 @@ title: "Helen Doron"
 tagline: "Helen Doron je mednarodna izobraževalna franšiza, specializirana za poučevanje angleščine otrok, starih od 3 mesecev do 19 let."
 services:
   - "Video vsebina kratkega formata"
-order: 8
+order: 9
 featured: false
 cover: "/images/6ab55f4a970f5a4d5bab3017_helen-doron-cover.webp"
 coverAlt: "Helen Doron – Unlike Studios"

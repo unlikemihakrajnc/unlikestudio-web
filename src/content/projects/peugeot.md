@@ -4,7 +4,7 @@ title: "Peugeot"
 tagline: "Peugeot je sinonim za brezčasen francoski dizajn in inovativnost, ki s svojo prepoznavno eleganco že desetletja navdušuje slovenske voznike."
 services:
   - "Meta oglaševanje"
-order: 4
+order: 5
 featured: false
 cover: "/images/6adc6c702eb5db44e8ae83fe_peugeot.webp"
 coverAlt: "Peugeot – Unlike Studios"

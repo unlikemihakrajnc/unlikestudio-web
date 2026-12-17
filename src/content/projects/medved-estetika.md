@@ -4,7 +4,7 @@ title: "Medved Estetika"
 tagline: "Medved Estetika je estetska klinika v Ljubljani, specializirana za plastično kirurgijo in estetsko medicino."
 services:
   - "Video vsebina kratkega formata"
-order: 5
+order: 6
 featured: true
 featuredOrder: 2
 cover: "/images/6adc6c70126e559ff7f54cbb_medved%20estetika.webp"

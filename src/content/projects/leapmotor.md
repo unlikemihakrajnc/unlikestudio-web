@@ -4,7 +4,7 @@ title: "Leapmotor (Družbena omrežja)"
 tagline: "Leapmotor je nova znamka pametnih električnih avtomobilov, ki se osredotoča na visoko tehnologijo po dostopni ceni."
 services:
   - "Video vsebina kratkega formata"
-order: 7
+order: 8
 featured: false
 cover: "/images/6adc6c718066dde8cad4ef81_leapmotor.webp"
 coverAlt: "Leapmotor – Unlike Studios"

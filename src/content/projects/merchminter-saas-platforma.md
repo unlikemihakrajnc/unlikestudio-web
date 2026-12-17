@@ -4,7 +4,7 @@ title: "MerchMinter (Saas platforma)"
 tagline: "MerchMinter je (token-backed) SaaS platforma (podprta z lastno kriptovaluto $MRCHR), ki uporabnikom omogoča, da svojo lastno oblačila naredijo in prodajajo na Amazonu v različnih državah – brez skrbi za proizvodnjo, izpolnitev naročil ali logistiko."
 services:
   - "Video vsebina kratkega formata"
-order: 16
+order: 17
 featured: false
 cover: "/images/6adc6c700f63c1ef2d4a13c2_merchminter.webp"
 coverAlt: "MerchMinter (Saas platforma) – Unlike Studios"
