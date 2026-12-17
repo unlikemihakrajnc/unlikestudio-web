@@ -8,7 +8,7 @@ services:
 order: 2
 featured: false
 cover: "/images/dpd-cover.webp"
-coverAlt: "Kurir DPD s paketom v rokah pred dostavnim kombijem"
+coverAlt: "Božiček vstavlja paket v paketomat DPD"
 seo:
   title: "DPD - Unlike Studios"
   description: "Božična kampanja in employer branding video za DPD Slovenija in DPD Hrvaška: kratki videi za družbena omrežja, ki pokažejo ljudi za vsakim paketom."
