@@ -7,7 +7,7 @@ services:
   - "Social media management"
   - "Grafično oblikovanje"
   - "Copywriting"
-order: 3
+order: 4
 featured: true
 featuredOrder: 1
 cover: "/images/6ab55bcc5da692c955866443_cubo-golf-cover-v2.webp"

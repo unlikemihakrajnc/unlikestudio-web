@@ -4,7 +4,7 @@ title: "The world game"
 tagline: "The world game je podjetje, ki ustvarja izobraževalne in zabavne namizne igre s poudarkom na geografiji."
 services:
   - "Video vsebina kratkega formata"
-order: 21
+order: 22
 featured: false
 cover: "/images/6adc6c71201fda999cc277ce_world%20game.webp"
 coverWide: "/images/the-world-game-wide.webp"

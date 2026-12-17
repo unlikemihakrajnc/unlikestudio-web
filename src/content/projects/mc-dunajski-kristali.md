@@ -4,7 +4,7 @@ title: "Medicinski center Dunajski kristali (Predstavitveni video)"
 tagline: "Medicinski center Dunajski kristali je zasebna zdravstvena ustanova v Ljubljani, kjer pacienti od pregleda do posega in rehabilitacije opravijo vse na enem mestu."
 services:
   - "Video produkcija"
-order: 4
+order: 5
 featured: false
 cover: "/images/6ab574c4c486123eb2ba59b2_mc-dunajski-kristali-cover.webp"
 coverWide: "/images/mc-dunajski-kristali-wide.webp"

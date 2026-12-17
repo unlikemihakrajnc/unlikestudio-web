@@ -4,7 +4,7 @@ title: "Elan (Muzej alpskega smučanja)"
 tagline: "Elan je slovensko podjetje, znano po vrhunski proizvodnji smuči, športne in navtične opreme. Uveljavljeno je po inovacijah in ročni izdelavi v Begunjah na Gorenjskem."
 services:
   - "Video vsebina kratkega formata"
-order: 12
+order: 13
 featured: false
 cover: "/images/6adc6c709d3fffc9ce517280_elan.webp"
 coverAlt: "Elan (Muzej alpskega smučanja) – Unlike Studios"

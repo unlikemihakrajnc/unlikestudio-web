@@ -4,7 +4,7 @@ title: "OFEM"
 tagline: "Evropski mladinski olimpijski festival."
 services:
   - "Video vsebina kratkega formata"
-order: 20
+order: 21
 featured: false
 cover: "/images/6adc6c7003a362c36162398a_ofem.webp"
 coverAlt: "OFEM – Unlike Studios"

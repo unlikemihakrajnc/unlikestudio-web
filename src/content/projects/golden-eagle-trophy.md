@@ -4,7 +4,7 @@ title: "Golden Eagle Trophy"
 tagline: "Prestižen golf turnir, ki ga organizira združenje Rising Eagles Golf Alliance (REGA) in poteka na Golf Trnovo v Ljubljani."
 services:
   - "Video produkcija"
-order: 15
+order: 16
 featured: false
 cover: "/images/6adc6c701edfc7067a7d340c_golden%20eagle.webp"
 coverWide: "/images/golden-eagle-trophy-wide.webp"

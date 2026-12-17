@@ -4,7 +4,7 @@ title: "Točka 213"
 tagline: "Priljubljen bar v Ljubljani."
 services:
   - "Video vsebina kratkega formata"
-order: 18
+order: 19
 featured: false
 cover: "/images/6adc6c7008c0b17d55ef4479_tocka.webp"
 coverAlt: "Točka 213 – Unlike Studios"

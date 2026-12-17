@@ -7,7 +7,7 @@ services:
   - "Grafično oblikovanje"
   - "Meta oglaševanje"
   - "Copywriting"
-order: 10
+order: 11
 featured: false
 cover: "/images/6adc6c7008c0b17d55ef4468_pajs.webp"
 coverAlt: "Pajs brez obresti – Unlike Studios"

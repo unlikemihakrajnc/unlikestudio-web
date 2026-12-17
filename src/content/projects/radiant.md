@@ -6,7 +6,7 @@ services:
   - "Video vsebina kratkega formata"
   - "Social media management"
   - "Grafično oblikovanje"
-order: 19
+order: 20
 featured: false
 cover: "/images/6adc6c702e488f9ec823cd25_radiant.webp"
 coverAlt: "Radiant – Unlike Studios"
